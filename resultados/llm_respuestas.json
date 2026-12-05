@@ -1,0 +1,222 @@
+{
+  "edad_corrida1": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.32, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.028, \"16.0\": 0.0266, \"17.0\": 0.0256, \"18.0\": 0.0249, \"25.0\": 0.0227}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24)",
+      "Adultos jóvenes (25 a 39)",
+      "Adultos (40 a 54)",
+      "Adultos maduros (55 a 64)",
+      "Adultos mayores (65+)"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica de la ENIGHUR con las etapas del ciclo vital y normativas de Ecuador. Los cortes 25, 40 y 55 coinciden de forma natural con los percentiles 25, 50 y 75 de la muestra, mientras que el corte de 65 años corresponde al umbral legal de las personas adultas mayores (tercera edad) estipulado en la Constitución del Ecuador."
+  },
+  "edad_corrida2": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.32, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.028, \"16.0\": 0.0266, \"17.0\": 0.0256, \"18.0\": 0.0249, \"25.0\": 0.0227}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24 años)",
+      "Adultos jóvenes (25 a 39 años)",
+      "Adultos (40 a 54 años)",
+      "Adultos maduros (55 a 64 años)",
+      "Adultos mayores (65 años o más)"
+    ],
+    "justificacion": "Los cortes combinan el ciclo de vida demográfico y laboral con la distribución estadística observada: el primer corte (25) coincide con el percentil 25 y el fin de la etapa formativa juvenil; 40 aproxima la mediana (39) marcando la adultez temprana; 55 coincide con el percentil 75; y 65 responde a la definición legal y estadística oficial de personas adultas mayores en Ecuador."
+  },
+  "edad_corrida3": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.32, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.028, \"16.0\": 0.0266, \"17.0\": 0.0256, \"18.0\": 0.0249, \"25.0\": 0.0227}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24 años)",
+      "Adultos jóvenes (25 a 39 años)",
+      "Adultos (40 a 54 años)",
+      "Adultos maduros (55 a 64 años)",
+      "Adultos mayores (65 años o más)"
+    ],
+    "justificacion": "Los cortes combinan el ciclo de vida demográfico y legal de Ecuador con la distribución de los datos: 25 años separa la etapa juvenil formativa del ingreso pleno al mercado laboral (coincide con el percentil 25); 40 y 55 años dividen la adultez activa en dos etapas homogéneas alrededor de la mediana (39) y el percentil 75 (55); y 65 años corresponde a la definición oficial y legal de adultos mayores en Ecuador."
+  },
+  "ingreso_corrida1": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 539.11, \"percentiles\": {\"5\": 108.0, \"25\": 288.0, \"50\": 453.63, \"75\": 643.5, \"95\": 1267.7}, \"valores_mas_frecuentes\": {\"400.0\": 0.0223, \"300.0\": 0.0204, \"200.0\": 0.0202, \"470.0\": 0.0139, \"250.0\": 0.0117}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      470.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Muy bajo",
+      "Bajo",
+      "Medio",
+      "Alto"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica con referencias socioeconómicas clave de Ecuador: 300 USD aproxima el percentil 25 y refleja ingresos de subempleo o jornada parcial; 470 USD corresponde al Salario Básico Unificado (SBU) fijado para 2025 y se ubica junto a la mediana nacional (453.63 USD); y 800 USD toma como referencia el costo aproximado de la Canasta Básica Familiar, delimitando los ingresos que superan el percentil 75 hacia niveles salariales altos."
+  },
+  "ingreso_corrida2": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 539.11, \"percentiles\": {\"5\": 108.0, \"25\": 288.0, \"50\": 453.63, \"75\": 643.5, \"95\": 1267.7}, \"valores_mas_frecuentes\": {\"400.0\": 0.0223, \"300.0\": 0.0204, \"200.0\": 0.0202, \"470.0\": 0.0139, \"250.0\": 0.0117}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      470.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso bajo",
+      "Ingreso básico",
+      "Ingreso medio",
+      "Ingreso alto"
+    ],
+    "justificacion": "Los cortes se alinean con la distribución de los datos y referentes socioeconómicos clave de Ecuador: $300 separa el empleo precario o a tiempo parcial (próximo al percentil 25); $470 corresponde al Salario Básico Unificado (SBU) oficial de 2025 (alineado con la mediana nacional de ~$454); y $800 aproxima el costo de la Canasta Básica Familiar, marcando el ingreso a un estrato salarial alto que supera el percentil 80."
+  },
+  "ingreso_corrida3": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 539.11, \"percentiles\": {\"5\": 108.0, \"25\": 288.0, \"50\": 453.63, \"75\": 643.5, \"95\": 1267.7}, \"valores_mas_frecuentes\": {\"400.0\": 0.0223, \"300.0\": 0.0204, \"200.0\": 0.0202, \"470.0\": 0.0139, \"250.0\": 0.0117}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      470.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso bajo",
+      "Medio-bajo",
+      "Medio-alto",
+      "Ingreso alto"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica con referencias socioeconómicas oficiales de Ecuador: $300 delimita el primer cuartil y situaciones de subempleo precario; $470 corresponde al Salario Básico Unificado (SBU 2025) y coincide con la mediana de la población asalariada; y $800 representa el costo aproximado de la Canasta Familiar Básica, separando a quienes logran holgura económica sobre el percentil 80."
+  },
+  "horas_corrida1": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'horas' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Horas trabajadas habitualmente por semana en el trabajo principal, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 36866, \"minimo\": 1.0, \"maximo\": 112.0, \"media\": 38.63, \"percentiles\": {\"5\": 10.0, \"25\": 28.0, \"50\": 40.0, \"75\": 48.0, \"95\": 70.0}, \"valores_mas_frecuentes\": {\"40.0\": 0.2881, \"48.0\": 0.0709, \"30.0\": 0.0538, \"20.0\": 0.0467, \"50.0\": 0.0445}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      20.0,
+      40.0,
+      49.0,
+      60.0
+    ],
+    "etiquetas": [
+      "Parcial baja (<20 h)",
+      "Tiempo parcial (20-39 h)",
+      "Jornada estándar (40-48 h)",
+      "Jornada prolongada (49-59 h)",
+      "Jornada excesiva (60+ h)"
+    ],
+    "justificacion": "Los cortes se fundamentan en el marco legal ecuatoriano (Código del Trabajo) y normas de la OIT: 40 horas es la jornada máxima legal y principal moda censal (28.8%), 48 horas delimita la semana tradicional de seis días y el percentil 75, menos de 20 horas captura el subempleo por tiempo parcial extremo, y a partir de 60 horas se categoriza la sobrecarga laboral severa."
+  },
+  "horas_corrida2": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'horas' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Horas trabajadas habitualmente por semana en el trabajo principal, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 36866, \"minimo\": 1.0, \"maximo\": 112.0, \"media\": 38.63, \"percentiles\": {\"5\": 10.0, \"25\": 28.0, \"50\": 40.0, \"75\": 48.0, \"95\": 70.0}, \"valores_mas_frecuentes\": {\"40.0\": 0.2881, \"48.0\": 0.0709, \"30.0\": 0.0538, \"20.0\": 0.0467, \"50.0\": 0.0445}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      20.0,
+      40.0,
+      49.0,
+      60.0
+    ],
+    "etiquetas": [
+      "Menor a media jornada",
+      "Tiempo parcial",
+      "Jornada estándar",
+      "Jornada prolongada",
+      "Jornada excesiva"
+    ],
+    "justificacion": "Los cortes se fundamentan en la normativa laboral y estándares internacionales: 20 horas marca la media jornada típica; 40 horas es la jornada legal ordinaria en Ecuador (Código del Trabajo); 49 horas separa a quienes superan el tope habitual de 48 horas (criterio de sobreempleo de la OIT); y 60 horas identifica niveles extremos de sobrecarga laboral."
+  },
+  "horas_corrida3": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'horas' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Horas trabajadas habitualmente por semana en el trabajo principal, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 36866, \"minimo\": 1.0, \"maximo\": 112.0, \"media\": 38.63, \"percentiles\": {\"5\": 10.0, \"25\": 28.0, \"50\": 40.0, \"75\": 48.0, \"95\": 70.0}, \"valores_mas_frecuentes\": {\"40.0\": 0.2881, \"48.0\": 0.0709, \"30.0\": 0.0538, \"20.0\": 0.0467, \"50.0\": 0.0445}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      20.0,
+      40.0,
+      49.0,
+      60.0
+    ],
+    "etiquetas": [
+      "Menos de 20 horas (Jornada marginal)",
+      "20 a 39 horas (Tiempo parcial)",
+      "40 a 48 horas (Jornada estándar)",
+      "49 a 59 horas (Jornada prolongada)",
+      "60 horas o más (Jornada excesiva)"
+    ],
+    "justificacion": "Los cortes se alinean con la normativa laboral ecuatoriana y los estándares de la OIT: menos de 20 horas representa inserción laboral reducida; de 20 a 39 horas abarca el tiempo parcial por debajo de la jornada legal ordinaria (40 horas); de 40 a 48 horas cubre la jornada completa legal y típica (5 a 6 días laborales); de 49 a 59 horas refleja sobretiempo moderado; y 60 horas o más delimita jornadas críticas de sobreexplotación o trabajo excesivo."
+  },
+  "precio_corrida1": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'precio' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Valor pagado en dólares (USD) por una compra diaria de alimentos o bebidas de un hogar, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 70000, \"minimo\": 0.05, \"maximo\": 450.0, \"media\": 2.58, \"percentiles\": {\"5\": 0.3, \"25\": 1.0, \"50\": 1.0, \"75\": 2.2, \"95\": 7.0}, \"valores_mas_frecuentes\": {\"1.0\": 0.3015, \"0.5\": 0.0944, \"2.0\": 0.0809, \"1.5\": 0.0542, \"3.0\": 0.0414}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      1.0,
+      3.0,
+      7.0
+    ],
+    "etiquetas": [
+      "Microcompras (menos de $1)",
+      "Compras básicas ($1 a $2.99)",
+      "Compras intermedias ($3 a $6.99)",
+      "Compras mayores ($7 o más)"
+    ],
+    "justificacion": "Los cortes reflejan la economía del uso diario de efectivo en Ecuador: menos de $1 representa compras de monedas (pan, snacks); de $1 a $3 abarca el grueso del consumo individual diario (con alta concentración en $1 y $2); de $3 a $7 cubre compras familiares del día (hasta el percentil 95); y $7 en adelante captura compras de abastecimiento o compras mayores."
+  },
+  "precio_corrida2": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'precio' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Valor pagado en dólares (USD) por una compra diaria de alimentos o bebidas de un hogar, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 70000, \"minimo\": 0.05, \"maximo\": 450.0, \"media\": 2.58, \"percentiles\": {\"5\": 0.3, \"25\": 1.0, \"50\": 1.0, \"75\": 2.2, \"95\": 7.0}, \"valores_mas_frecuentes\": {\"1.0\": 0.3015, \"0.5\": 0.0944, \"2.0\": 0.0809, \"1.5\": 0.0542, \"3.0\": 0.0414}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      1.0,
+      3.0,
+      7.0
+    ],
+    "etiquetas": [
+      "Microgasto (Menor a $1)",
+      "Gasto diario básico ($1 a $2.99)",
+      "Compra diaria media ($3 a $6.99)",
+      "Compra alta o abastecimiento ($7 o más)"
+    ],
+    "justificacion": "El primer corte ($1.0) separa el gasto menudo en centavos del consumo formal mínimo (P25). El segundo corte ($3.0) agrupa las compras cotidianas más frecuentes e individuales (concentrando la moda de $1 y la media de $2.58). El tercer corte ($7.0) corresponde al percentil 95, aislando las compras elevadas o de abastecimiento familiar frente al gasto diario típico."
+  },
+  "precio_corrida3": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'precio' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Valor pagado en dólares (USD) por una compra diaria de alimentos o bebidas de un hogar, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 70000, \"minimo\": 0.05, \"maximo\": 450.0, \"media\": 2.58, \"percentiles\": {\"5\": 0.3, \"25\": 1.0, \"50\": 1.0, \"75\": 2.2, \"95\": 7.0}, \"valores_mas_frecuentes\": {\"1.0\": 0.3015, \"0.5\": 0.0944, \"2.0\": 0.0809, \"1.5\": 0.0542, \"3.0\": 0.0414}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      1.0,
+      3.0,
+      7.0
+    ],
+    "etiquetas": [
+      "Microcompra",
+      "Gasto básico",
+      "Compra intermedia",
+      "Compra mayor"
+    ],
+    "justificacion": "El primer corte en 1.0 separa las compras de menudeo o monedas (menos del percentil 25). El corte en 3.0 agrupa el gasto cotidiano más frecuente (alrededor de la media de 2.58 USD). El corte en 7.0 coincide con el percentil 95, aislando las compras elevadas o de abastecimiento del hogar."
+  },
+  "ingreso_cuenta_propia_corrida1": {
+    "modelo": "gemini-3.8-flash",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso_cuenta_propia' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de trabajadores por cuenta propia en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 9776, \"minimo\": 0.97, \"maximo\": 14073.99, \"media\": 411.57, \"percentiles\": {\"5\": 26.67, \"25\": 115.42, \"50\": 260.0, \"75\": 500.04, \"95\": 1303.33}, \"valores_mas_frecuentes\": {\"200.0\": 0.0117, \"100.0\": 0.009, \"400.0\": 0.0075, \"300.0\": 0.0072, \"150.0\": 0.007}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      115.0,
+      260.0,
+      460.0
+    ],
+    "etiquetas": [
+      "Subsistencia",
+      "Bajo",
+      "Medio vulnerable",
+      "Superior al básico"
+    ],
+    "justificacion": "Los cortes combinan la estructura distributiva de la encuesta con referencias socioeconómicas oficiales de Ecuador: $115 marca el percentil 25 (ingresos de subsistencia cercanos a la línea de pobreza extrema); $260 corresponde a la mediana del cuentapropismo en el país; y $460 representa el Salario Básico Unificado (SBU) de 2024, el cual delimita al grupo de trabajadores independientes que logran equiparar o superar la remuneración legal mínima."
+  }
+}
