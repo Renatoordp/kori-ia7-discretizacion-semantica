@@ -15,7 +15,7 @@ def histograma(valores, cortes, referencia=None):
             figura.add_vline(x=corte, line=dict(color=VERDE, dash="dot", width=2))
     for corte in cortes:
         if corte <= limite:
-            figura.add_vline(x=corte, line=dict(color=ROJO, dash="dash", width=2), annotation_text=f"{corte:g}", annotation_position="top")
+            figura.add_vline(x=corte, line=dict(color=ROJO, dash="dash", width=2), annotation_text=f"{round(float(corte), 2):g}", annotation_position="top")
     figura.update_layout(height=340, margin=dict(l=10, r=10, t=30, b=10), showlegend=False, bargap=0.02, xaxis_title="Valor", yaxis_title="Frecuencia", plot_bgcolor="white")
     return figura
 

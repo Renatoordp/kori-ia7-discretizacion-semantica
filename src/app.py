@@ -4,6 +4,7 @@ from evaluacion import matriz_porcentaje
 from experimento import COLUMNAS, CORTES_REFERENCIA
 from graficos_interactivos import histograma, mapa_calor, barras_comparacion
 from estilos import CSS, encabezado, tarjeta_llm
+from lector_csv import leer_archivo, columnas_numericas, columnas_referencia, indice_referencia, numero_clases
 
 st.set_page_config(page_title="KORI · IA7", layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
@@ -17,11 +18,28 @@ def panel_datos():
         columna = st.sidebar.selectbox("Columna", list(COLUMNAS.keys()), format_func=str.capitalize)
         return {"fuente": "mysql", "columna": columna}
     archivo = st.sidebar.file_uploader("Archivo CSV", type="csv")
-    columna_valor = st.sidebar.text_input("Columna numérica", "valor")
-    columna_ref = st.sidebar.text_input("Columna de referencia", "rango_ref")
-    k = st.sidebar.number_input("Número de grupos (k)", 2, 10, 4)
+    if archivo is None:
+        return {"fuente": "csv", "datos": None}
+    datos = leer_csv_subido(archivo.getvalue())
+    numericas = columnas_numericas(datos)
+    if not numericas:
+        st.sidebar.error("El archivo no tiene columnas numéricas.")
+        return {"fuente": "csv", "datos": None}
+    columna_valor = st.sidebar.selectbox("Columna numérica", numericas)
+    referencias = columnas_referencia(datos, columna_valor)
+    if not referencias:
+        st.sidebar.error("El archivo no tiene una columna con los grupos de referencia.")
+        return {"fuente": "csv", "datos": None}
+    columna_ref = st.sidebar.selectbox("Columna de referencia", referencias, index=indice_referencia(referencias))
+    k = numero_clases(datos, columna_ref)
+    st.sidebar.caption(f"Número de grupos (k): {k}, según la columna de referencia")
     descripcion = st.sidebar.text_area("Descripción para el LLM", "")
-    return {"fuente": "csv", "archivo": archivo, "columna_valor": columna_valor, "columna_ref": columna_ref, "k": int(k), "descripcion": descripcion, "columna": columna_valor}
+    return {"fuente": "csv", "datos": datos, "columna_valor": columna_valor, "columna_ref": columna_ref, "k": k, "descripcion": descripcion, "columna": columna_valor}
+
+
+@st.cache_data
+def leer_csv_subido(contenido):
+    return leer_archivo(contenido)
 
 
 def panel_metodo():
@@ -32,7 +50,7 @@ def panel_metodo():
 def obtener_datos(config):
     if config["fuente"] == "mysql":
         return cargar_columna_mysql(config["columna"])
-    return cargar_csv(config["archivo"], config["columna_valor"], config["columna_ref"]), config["k"], config["descripcion"]
+    return cargar_csv(config["datos"], config["columna_valor"], config["columna_ref"]), config["k"], config["descripcion"]
 
 
 def mostrar_metricas(resultado):
@@ -51,7 +69,7 @@ def mostrar_metricas(resultado):
         st.caption(f"Hiperparámetros: {resultado['hiperparametros']}")
 
 
-def pestana_grupos(resultado, columna):
+def pestana_grupos(resultado, referencia):
     izquierda, derecha = st.columns([1, 1.6])
     with izquierda:
         st.markdown("#### Grupos propuestos")
@@ -63,8 +81,9 @@ def pestana_grupos(resultado, columna):
             st.markdown(tarjeta_llm(resultado["justificacion"]), unsafe_allow_html=True)
     with derecha:
         st.markdown("#### Distribución y cortes")
-        st.plotly_chart(histograma(resultado["x_train"].values, resultado["cortes"], CORTES_REFERENCIA.get(columna)), width="stretch")
-        st.markdown('<p class="leyenda">Rojo: cortes del método · Verde punteado: rangos de referencia oficiales</p>', unsafe_allow_html=True)
+        st.plotly_chart(histograma(resultado["x_train"].values, resultado["cortes"], referencia), width="stretch")
+        leyenda = "Rojo: cortes del método · Verde punteado: rangos de referencia oficiales" if referencia else "Rojo: cortes del método"
+        st.markdown(f'<p class="leyenda">{leyenda}</p>', unsafe_allow_html=True)
 
 
 def pestana_matriz(resultado):
@@ -109,26 +128,26 @@ st.sidebar.divider()
 ejecutar = st.sidebar.button("Ejecutar", type="primary", width="stretch")
 
 if ejecutar:
-    if config["fuente"] == "csv" and config["archivo"] is None:
+    if config["fuente"] == "csv" and config["datos"] is None:
         st.warning("Sube un archivo CSV para continuar.")
     else:
         with st.spinner("Calculando..."):
             datos, k, descripcion = obtener_datos(config)
             try:
                 st.session_state["resultado"] = ejecutar_discretizacion(datos, k, metodo, config["columna"], descripcion, config["fuente"] == "mysql")
-                st.session_state["titulo"] = (metodo, config["columna"], len(datos))
+                st.session_state["titulo"] = (metodo, config["columna"], len(datos), CORTES_REFERENCIA.get(config["columna"]) if config["fuente"] == "mysql" else None)
                 st.session_state.pop("comparacion", None)
             except KeyError as error:
                 avisar_error_llm(error)
 
 if "resultado" in st.session_state:
-    metodo_usado, columna_usada, filas = st.session_state["titulo"]
+    metodo_usado, columna_usada, filas, referencia = st.session_state["titulo"]
     st.markdown(f"**{columna_usada.capitalize()}** · {metodo_usado} · {filas:,} registros")
     resultado = st.session_state["resultado"]
     mostrar_metricas(resultado)
     grupos, matriz, prueba, comparacion = st.tabs(["Grupos", "Matriz de confusión", "Probar valores", "Comparar métodos"])
     with grupos:
-        pestana_grupos(resultado, columna_usada)
+        pestana_grupos(resultado, referencia)
     with matriz:
         pestana_matriz(resultado)
     with prueba:

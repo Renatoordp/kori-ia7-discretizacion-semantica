@@ -38,12 +38,17 @@ Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultad
 | `src/experimento.py` | `resultados/resultados.csv` (métricas globales), `resultados/resultados_por_clase.csv` (precisión, recall, F1 y soporte por grupo), `resultados/validacion_kmeans.csv` (validación cruzada de k-means), `resultados/kmeans_seleccion.json` (configuración elegida), `resultados/matriz_<columna>_<método>.csv` y `_pct.csv` (matrices absolutas y en % por grupo real) |
 | `src/figuras.py` | `figuras/matriz_*.png`, `figuras/matriz_*_pct.png`, `figuras/cortes_<columna>.png`, `figuras/resumen_f1.png` (300 dpi) |
 | `src/exportar_vistas.py` | `datos/v_*_ref.csv` desde MySQL (solo para reconstruir los datos) |
-| `src/app.py` | Interfaz Streamlit: un método, comparación de los cuatro y carga de CSV propio |
+| `src/app.py` | Interfaz Streamlit: un método, comparación de los cuatro y carga de CSV propio con detección de columnas (`src/lector_csv.py`) |
 | `sql/kori_ia7.sql` | Tablas `hogares`, `personas`, `compras` y vistas `v_*_ref` en MySQL |
 
 ### Prueba con un CSV propio
 
-En la interfaz, elegir **Subir CSV** y cargar `datos_prueba/ingreso_cuenta_propia.csv` (columna de valores `ingreso_cuenta_propia`, referencia `rango_ref`, k = 4). Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché.
+En la interfaz, elegir **Subir CSV** y cargar `datos_prueba/ingreso_cuenta_propia.csv`. La app lee los encabezados y muestra dos desplegables:
+
+- **Columna numérica:** solo columnas cuyos valores son números (también reconoce números guardados como texto, como `12,50`, `1.234,56` o `$ 40`). Se excluyen identificadores y columnas con pocos valores distintos.
+- **Columna de referencia:** columnas con entre 2 y 20 grupos; si existe `rango_ref`, viene preseleccionada. Si los grupos no se llaman `range1`, `range2`, …, se ordenan por la mediana de la columna numérica y se renombran así.
+
+El número de grupos (k) se toma de la columna de referencia. Acepta archivos separados por coma o por punto y coma. Flujo: subir archivo → elegir `ingreso_cuenta_propia` → confirmar `rango_ref` → Ejecutar. Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché.
 
 ### Prueba desde una copia limpia
 

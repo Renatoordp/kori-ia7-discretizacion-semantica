@@ -6,6 +6,7 @@ from metodos import cortes_kmeans, asignar_grupos
 from evaluacion import metricas, metricas_por_clase, matriz_confusion
 from validacion import seleccionar_kmeans, leer_seleccion
 from llm import proponer_cortes
+from lector_csv import preparar_datos
 
 NOMBRES_METODOS = {
     "Cortes iguales": "cortes_iguales",
@@ -25,10 +26,8 @@ def cargar_columna_mysql(nombre_columna):
     return datos.rename(columns={campo: "valor"}), k, descripcion
 
 
-def cargar_csv(archivo, columna_valor, columna_ref):
-    datos = pd.read_csv(archivo)
-    datos = datos[[columna_valor, columna_ref]].dropna()
-    return datos.rename(columns={columna_valor: "valor", columna_ref: "rango_ref"})
+def cargar_csv(datos, columna_valor, columna_ref):
+    return preparar_datos(datos, columna_valor, columna_ref)
 
 
 def configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada):
