@@ -1,9 +1,10 @@
 import numpy as np
 import pandas as pd
 from db import conectar_desde_entorno, leer_vista
-from experimento import COLUMNAS, METODOS, particionar
-from metodos import asignar_grupos
-from evaluacion import metricas, matriz_confusion
+from experimento import COLUMNAS, METODOS_BASE, SEMILLA, particionar
+from metodos import cortes_kmeans, asignar_grupos
+from evaluacion import metricas, metricas_por_clase, matriz_confusion
+from validacion import seleccionar_kmeans, leer_seleccion
 from llm import proponer_cortes
 
 NOMBRES_METODOS = {
@@ -17,6 +18,7 @@ NOMBRES_METODOS = {
 def crear_conexion():
     return conectar_desde_entorno()
 
+
 def cargar_columna_mysql(nombre_columna):
     vista, campo, k, limite, descripcion = COLUMNAS[nombre_columna]
     datos = leer_vista(crear_conexion(), vista, campo, limite)
@@ -29,23 +31,37 @@ def cargar_csv(archivo, columna_valor, columna_ref):
     return datos.rename(columns={columna_valor: "valor", columna_ref: "rango_ref"})
 
 
-def calcular_cortes(metodo, x_train, k, nombre_columna, descripcion):
-    if NOMBRES_METODOS[metodo] == "llm":
+def configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada):
+    guardada = leer_seleccion().get(nombre_columna) if usar_guardada else None
+    if guardada:
+        return guardada
+    mejor, _ = seleccionar_kmeans(x_train.values, y_train.values, k, SEMILLA)
+    return mejor
+
+
+def calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada):
+    clave = NOMBRES_METODOS[metodo]
+    if clave == "llm":
         propuesta = proponer_cortes(x_train.values, k, nombre_columna, descripcion, 1)
-        return propuesta["cortes"], propuesta.get("etiquetas"), propuesta.get("justificacion")
-    cortes = METODOS[NOMBRES_METODOS[metodo]](x_train.values, k)
-    return list(cortes), None, None
+        return propuesta["cortes"], propuesta.get("etiquetas"), propuesta.get("justificacion"), f"modelo={propuesta['modelo']}"
+    if clave == "kmeans":
+        configuracion = configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada)
+        texto = f"transformación={configuracion['transformacion']}, n_init={configuracion['n_init']} (validación cruzada de 5 pliegues)"
+        return list(cortes_kmeans(x_train.values, k, SEMILLA, **configuracion)), None, None, texto
+    return list(METODOS_BASE[clave](x_train.values, k)), None, None, ""
 
 
-def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, semilla=42):
-    x_train, x_test, y_train, y_test = particionar(datos, "valor", semilla)
-    cortes, etiquetas, justificacion = calcular_cortes(metodo, x_train, k, nombre_columna, descripcion)
+def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada=True):
+    x_train, x_test, y_train, y_test = particionar(datos, "valor")
+    cortes, etiquetas, justificacion, hiperparametros = calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada)
     predichos = asignar_grupos(x_test.values, cortes)
     return {
         "cortes": [round(float(c), 2) for c in cortes],
         "etiquetas": etiquetas,
         "justificacion": justificacion,
+        "hiperparametros": hiperparametros,
         "metricas": metricas(y_test.values, predichos, k),
+        "por_clase": metricas_por_clase(y_test.values, predichos, k),
         "matriz": matriz_confusion(y_test.values, predichos, k),
         "x_train": x_train,
     }
@@ -67,20 +83,21 @@ def clasificar_valores(valores, cortes, etiquetas):
     return pd.DataFrame({"valor": valores, "grupo": grupos, "etiqueta": nombres})
 
 
-def matriz_porcentaje(matriz):
-    totales = matriz.sum(axis=1).replace(0, 1)
-    return (matriz.div(totales, axis=0) * 100).round(1)
-
-def comparar_metodos(datos, k, nombre_columna, descripcion, semilla=42):
+def comparar_metodos(datos, k, nombre_columna, descripcion, usar_guardada=True):
     filas = []
     for metodo in NOMBRES_METODOS:
-        resultado = ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, semilla)
-        filas.append({"Método": metodo, "Cortes": ", ".join(f"{c:g}" for c in resultado["cortes"]), **{
-            "Accuracy": resultado["metricas"]["accuracy"],
-            "F1 macro": resultado["metricas"]["f1_macro"],
-            "Kappa": resultado["metricas"]["kappa"],
-            "ARI": resultado["metricas"]["ari"],
-            "Grupos vacíos": resultado["metricas"]["grupos_vacios"],
-            "Grupo mayor": resultado["metricas"]["grupo_mayor_pct"],
-        }})
+        resultado = ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada)
+        m = resultado["metricas"]
+        filas.append({
+            "Método": metodo,
+            "Cortes": ", ".join(f"{c:g}" for c in resultado["cortes"]),
+            "Accuracy": m["accuracy"],
+            "Precisión macro": m["precision_macro"],
+            "Recall macro": m["recall_macro"],
+            "F1 macro": m["f1_macro"],
+            "Kappa": m["kappa"],
+            "ARI": m["ari"],
+            "Grupos vacíos": m["grupos_vacios"],
+            "Grupo mayor": m["grupo_mayor_pct"],
+        })
     return pd.DataFrame(filas)

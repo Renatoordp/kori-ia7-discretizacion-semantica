@@ -1,0 +1,5 @@
+,pred range1,pred range2,pred range3,pred range4
+true range1,100.0,0.0,0.0,0.0
+true range2,51.8,44.1,4.1,0.0
+true range3,0.0,0.0,98.3,1.7
+true range4,0.0,0.0,0.0,100.0

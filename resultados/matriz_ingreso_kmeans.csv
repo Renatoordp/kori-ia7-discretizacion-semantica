@@ -1,5 +1,5 @@
 ,pred range1,pred range2,pred range3,pred range4
-true range1,3403,1527,0,0
-true range2,0,3148,225,0
+true range1,3344,1586,0,0
+true range2,0,3133,240,0
 true range3,0,0,681,0
-true range4,0,0,224,141
+true range4,0,0,223,142

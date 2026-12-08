@@ -14,42 +14,120 @@ KORI necesita convertir columnas numéricas (edad, ingresos, tiempo, precio) en 
 | k-means 1D | Machine Learning |
 | LLM (Gemini) | IA generativa: propone cortes, etiquetas y justificación |
 
-## Ejecución rápida (sin MySQL)
+## Ejecución rápida (sin MySQL ni API key)
 
-Requiere Python 3.12.
+Requiere Python 3.12. Todos los comandos se ejecutan desde la raíz del repositorio.
 
 ```
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-cd src
-python experimento.py
-python figuras.py
-streamlit run app.py
+python src/experimento.py
+python src/figuras.py
+streamlit run src/app.py
 ```
 
-- `experimento.py` calcula todos los métodos y guarda `resultados/resultados.csv` y las matrices de confusión.
-- `figuras.py` genera las figuras del artículo en `figuras/`.
-- `streamlit run app.py` abre la interfaz en http://localhost:8501.
+En Linux o macOS se activa el entorno con `source venv/bin/activate`.
 
-Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultados/llm_respuestas.json`, así que **no se necesita MySQL ni una API key** para reproducir los resultados.
+Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultados/llm_respuestas.json`, así que **no se necesita MySQL ni una API key** para reproducir los resultados. La interfaz publicada en Streamlit Community Cloud usa los mismos archivos.
+
+### Qué genera cada script
+
+| Script | Salidas |
+|---|---|
+| `src/experimento.py` | `resultados/resultados.csv` (métricas globales), `resultados/resultados_por_clase.csv` (precisión, recall, F1 y soporte por grupo), `resultados/validacion_kmeans.csv` (validación cruzada de k-means), `resultados/kmeans_seleccion.json` (configuración elegida), `resultados/matriz_<columna>_<método>.csv` y `_pct.csv` (matrices absolutas y en % por grupo real) |
+| `src/figuras.py` | `figuras/matriz_*.png`, `figuras/matriz_*_pct.png`, `figuras/cortes_<columna>.png`, `figuras/resumen_f1.png` (300 dpi) |
+| `src/exportar_vistas.py` | `datos/v_*_ref.csv` desde MySQL (solo para reconstruir los datos) |
+| `src/app.py` | Interfaz Streamlit: un método, comparación de los cuatro y carga de CSV propio |
+| `sql/kori_ia7.sql` | Tablas `hogares`, `personas`, `compras` y vistas `v_*_ref` en MySQL |
+
+### Prueba con un CSV propio
+
+En la interfaz, elegir **Subir CSV** y cargar `datos_prueba/ingreso_cuenta_propia.csv` (columna de valores `ingreso_cuenta_propia`, referencia `rango_ref`, k = 4). Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché.
+
+### Prueba desde una copia limpia
+
+```
+git clone https://github.com/Renatoordp/kori-ia7-discretizacion-semantica.git
+cd kori-ia7-discretizacion-semantica
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python src/experimento.py
+streamlit run src/app.py
+```
+
+`resultados/resultados.csv` debe coincidir con la tabla de la sección siguiente.
+
+## Diseño experimental
+
+- **Partición:** 70 % entrenamiento y 30 % prueba, estratificada por el rango de referencia, semilla 42.
+
+| Columna | Entrenamiento | Prueba | k |
+|---|---|---|---|
+| Edad | 61 558 | 26 383 | 5 |
+| Ingreso | 21 812 | 9 349 | 4 |
+| Horas | 36 866 | 15 801 | 5 |
+| Precio | 70 000 | 30 000 | 4 |
+
+- **Cortes iguales y cuantiles:** se calculan solo con el 70 %. Si varios cuantiles coinciden (empates), se eliminan los cortes repetidos y el método produce menos grupos que los pedidos.
+- **k-means 1D:** los hiperparámetros se eligen con validación cruzada estratificada de 5 pliegues **dentro del 70 %**. Malla: transformación (`lineal`, `log` = log(1+x)) × `n_init` (1, 5, 10, 20). Criterio: mayor F1 macro medio; en empate, menor `n_init`. Con la configuración ganadora se reentrena con todo el 70 % y se evalúa una sola vez en el 30 %. Los cortes son los puntos medios entre centroides ordenados.
+
+| Columna | Transformación | n_init |
+|---|---|---|
+| Edad | log | 1 |
+| Ingreso | lineal | 1 |
+| Horas | lineal | 5 |
+| Precio | log | 20 |
+
+- **LLM (Gemini, `gemini-3.8-flash`):** recibe el nombre de la columna, una descripción y un perfil estadístico del 70 % (sin las etiquetas de referencia) y devuelve cortes, etiquetas y justificación en JSON. Se ejecutan 3 corridas. Las respuestas se guardan en caché con una clave que incluye el modelo y una huella del prompt, de modo que un cambio de modelo o de prompt obliga a una consulta nueva.
+- **Métricas (sobre el 30 %):** accuracy, precisión, recall y F1 macro, métricas por clase, kappa de Cohen, ARI, grupos ocupados y vacíos, y porcentaje del grupo mayor. Todas las matrices usan las mismas clases de referencia (`range1` … `rangek`). `k_solicitado` es el número de grupos pedido y `k_generado` el que el método produjo realmente.
 
 ## Resultados
 
-F1 macro en el conjunto de prueba (partición 70/30 estratificada, semilla 42):
+Conjunto de prueba (30 %). Las tres corridas del LLM dieron los mismos cortes, por eso se muestra una.
 
-| Columna | Cortes iguales | Cuantiles | k-means | LLM |
-|---|---|---|---|---|
-| Edad | 0,256 | **0,840** | 0,670 | 0,769 |
-| Ingreso | 0,174 | 0,225 | **0,727** | 0,259 |
-| Horas | 0,263 | 0,606 | **0,751** | 0,690 |
-| Precio | 0,093 | 0,593 | 0,112 | **0,663** |
+| Columna | Método | Accuracy | Precisión macro | Recall macro | F1 macro | Kappa | ARI | Grupos generados |
+|---|---|---|---|---|---|---|---|---|
+| Edad | Cortes iguales | 0,311 | 0,364 | 0,291 | 0,256 | 0,128 | 0,555 | 5 |
+| Edad | Cuantiles | **0,841** | **0,842** | **0,858** | **0,840** | **0,801** | 0,672 | 5 |
+| Edad | k-means | 0,809 | 0,820 | 0,826 | 0,807 | 0,761 | 0,657 | 5 |
+| Edad | LLM | 0,764 | 0,811 | 0,786 | 0,769 | 0,706 | **0,677** | 5 |
+| Ingreso | Cortes iguales | 0,527 | 0,134 | 0,250 | 0,174 | 0,006 | 0,043 | 4 |
+| Ingreso | Cuantiles | 0,282 | 0,289 | 0,365 | 0,225 | 0,046 | 0,419 | 4 |
+| Ingreso | k-means | **0,781** | **0,815** | **0,749** | **0,722** | **0,646** | 0,458 | 4 |
+| Ingreso | LLM | 0,290 | 0,310 | 0,369 | 0,259 | 0,039 | **0,595** | 4 |
+| Horas | Cortes iguales | 0,303 | 0,443 | 0,359 | 0,263 | 0,140 | 0,479 | 5 |
+| Horas | Cuantiles | 0,734 | 0,601 | 0,652 | 0,606 | 0,646 | 0,552 | 4 |
+| Horas | k-means | **0,759** | **0,810** | 0,756 | **0,751** | **0,686** | **0,604** | 5 |
+| Horas | LLM | 0,704 | 0,754 | **0,780** | 0,690 | 0,622 | 0,505 | 5 |
+| Precio | Cortes iguales | 0,228 | 0,057 | 0,250 | 0,093 | 0,000 | 0,004 | 4 |
+| Precio | Cuantiles | 0,835 | 0,583 | 0,693 | 0,593 | 0,711 | 0,619 | 3 |
+| Precio | k-means | 0,620 | **0,758** | **0,856** | **0,742** | 0,421 | 0,182 | 4 |
+| Precio | LLM | **0,863** | 0,629 | 0,838 | 0,663 | **0,747** | **0,756** | 4 |
 
-Ningún método gana en todas las columnas. El LLM obtiene el mejor resultado en precio, el mayor ARI en edad, ingreso y precio, y fue el único que produjo etiquetas legibles con su justificación; sus tres corridas dieron los mismos cortes. El detalle (accuracy, kappa, ARI, grupos vacíos, tamaño del grupo mayor y cortes) está en `resultados/resultados.csv`.
+El detalle por grupo está en `resultados/resultados_por_clase.csv`.
+
+**Lectura:**
+- Ningún método gana en todas las columnas ni en todas las métricas.
+- Cortes iguales falla en variables asimétricas (ingreso y precio): casi todo cae en un solo grupo (98 % y 99,9 %).
+- Los cuantiles funcionan muy bien en edad, pero en horas y precio los empates (40 h y USD 1,00) reducen los grupos y dejan una clase de referencia sin predicciones.
+- k-means, con la transformación elegida por validación cruzada, logra el mejor F1 macro en ingreso, horas y precio. La transformación logarítmica es decisiva en precio (F1 macro en validación 0,733 frente a 0,113 sin ella).
+- En precio, el LLM obtiene mejor accuracy, kappa y ARI que k-means: acierta mejor los grupos grandes, mientras que k-means acierta mejor los grupos pequeños (por eso gana en F1 macro).
+- El LLM es el único método que entrega etiquetas legibles y una justificación de cada corte, sin ver las etiquetas de referencia.
+
+**Advertencia sobre la comparación:** la validación cruzada de k-means usa las etiquetas de referencia del 70 % para elegir sus hiperparámetros (ajuste supervisado). El LLM y las líneas base no ven esas etiquetas. Por eso la ventaja de k-means en F1 macro es, en parte, una ventaja de información y no solo de método.
+
+## Recomendación para KORI
+
+1. **Si existe un rango oficial** (salario básico, tramos de edad del INEC, jornada legal), usarlo directamente: ningún método automático lo reemplaza.
+2. **Si no existe, usar un enfoque híbrido:** el LLM propone cortes, nombres de grupo y justificación; un método estadístico (k-means con transformación logarítmica en variables asimétricas, o cuantiles en variables sin empates como la edad) sirve de control.
+3. **Revisión automática antes de mostrar los grupos:** descartar propuestas con grupos vacíos o con un grupo que concentre más del 80 % de los datos, y pedir al usuario que confirme los nombres.
+4. **No usar cortes iguales** en variables de dinero o precio.
 
 ## Datos y referencias
 
-**Fuente:** ENIGHUR 2024–2025, INEC (https://www.ecuadorencifras.gob.ec), archivo `DATOS_ABIERTOS_ENIGHUR_v1.zip`:
+**Fuente:** ENIGHUR 2024–2025, INEC. Página oficial con los microdatos: https://www.ecuadorencifras.gob.ec/encuesta-nacional-de-ingresos-y-gastos-de-los-hogares-urbanos-y-rurales/ (sección de bases de datos), archivo `DATOS_ABIERTOS_ENIGHUR_v1.zip`:
 - `Bases de trabajo_csv/ENIGHUR2025_PERSONAS_INGRESOS.csv`: edad, horas e ingresos.
 - `Bases primarias_csv/ENIGHUR_F2_GDIARIOS_SECCION2.csv`: valor pagado por compra.
 
@@ -70,7 +148,7 @@ Ambas tablas se relacionan por `Identif_hog`.
 2. En MySQL Workbench: conexión con `OPT_LOCAL_INFILE=1` (Edit Connection → Advanced → Others) y *DBMS connection read timeout* = 600.
 3. En `sql/kori_ia7.sql`, ajustar las dos rutas de `LOAD DATA` y ejecutar el script. Debe crear `hogares` (35 398), `personas` (117 758), `compras` (763 993) y las vistas `v_*_ref`.
 4. Copiar `.env.ejemplo` como `.env` y completar los datos de MySQL.
-5. Ejecutar `python exportar_vistas.py` para regenerar `datos/`.
+5. Ejecutar `python src/exportar_vistas.py` para regenerar `datos/`.
 
 Con `MYSQL_CLAVE` en `.env`, el código lee directamente de MySQL; sin ella, lee los CSV de `datos/`. Para consultar al LLM columnas nuevas (por ejemplo, un CSV subido en la interfaz) se necesita `GEMINI_API_KEY` en `.env`.
 
@@ -82,7 +160,8 @@ Las líneas base también se replicaron en RapidMiner (`rapidminer/`): Read Data
 datos/        vistas de referencia exportadas (CSV)
 sql/          carga, limpieza y vistas (MySQL)
 rapidminer/   procesos de las líneas base
-src/          código: métodos, LLM, evaluación, figuras e interfaz
+src/          código: métodos, validación, LLM, evaluación, figuras e interfaz
+datos_prueba/ CSV de ejemplo para probar la carga en la interfaz
 resultados/   métricas, matrices y respuestas del LLM
 figuras/      figuras del artículo (PNG, 300 dpi)
 ```
@@ -92,6 +171,8 @@ figuras/      figuras del artículo (PNG, 300 dpi)
 - Cada variable se evalúa contra una sola referencia; un LLM puede proponer cortes razonables pero distintos (por ejemplo, en ingreso: 300/470/800 frente a 470/940/1410).
 - Las justificaciones del LLM pueden incluir afirmaciones que deben verificarse con fuentes oficiales.
 - Los cuantiles no lograron todos los grupos en horas (empates en 40 h) ni en precio (empates en USD 1,00).
+- k-means se ajusta con las etiquetas de referencia del entrenamiento; el LLM no. La comparación de F1 macro favorece a k-means.
+- Los resultados del LLM dependen del modelo y del prompt; se conservan en `resultados/llm_respuestas.json` para que el experimento sea reproducible.
 
 ## Uso de IA
 

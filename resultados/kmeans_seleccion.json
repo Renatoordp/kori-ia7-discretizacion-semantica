@@ -1,0 +1,18 @@
+{
+  "edad": {
+    "transformacion": "log",
+    "n_init": 1
+  },
+  "ingreso": {
+    "transformacion": "lineal",
+    "n_init": 1
+  },
+  "horas": {
+    "transformacion": "lineal",
+    "n_init": 5
+  },
+  "precio": {
+    "transformacion": "log",
+    "n_init": 20
+  }
+}

@@ -6,4 +6,4 @@ __pycache__/
 DATOS_ABIERTOS_ENIGHUR_v1/
 *.zip
 sql/kori_ia7_dump.sql
-sql/*dump*.sql
+sql/*dump*.sql*.tgz

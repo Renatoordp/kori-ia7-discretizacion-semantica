@@ -11,13 +11,23 @@ def cortes_cuantiles(valores, k):
     return np.unique(cortes)
 
 
-def cortes_kmeans(valores, k, semilla=42):
-    modelo = KMeans(n_clusters=k, n_init=10, random_state=semilla)
-    modelo.fit(np.asarray(valores, dtype=float).reshape(-1, 1))
+def transformar(valores, transformacion):
+    valores = np.asarray(valores, dtype=float)
+    return np.log1p(valores) if transformacion == "log" else valores
+
+
+def invertir(valores, transformacion):
+    valores = np.asarray(valores, dtype=float)
+    return np.expm1(valores) if transformacion == "log" else valores
+
+
+def cortes_kmeans(valores, k, semilla=42, n_init=10, transformacion="lineal"):
+    modelo = KMeans(n_clusters=k, n_init=n_init, random_state=semilla)
+    modelo.fit(transformar(valores, transformacion).reshape(-1, 1))
     centros = np.sort(modelo.cluster_centers_.ravel())
-    return (centros[:-1] + centros[1:]) / 2
+    return invertir((centros[:-1] + centros[1:]) / 2, transformacion)
 
 
 def asignar_grupos(valores, cortes):
-    indices = np.searchsorted(np.asarray(cortes), np.asarray(valores, dtype=float), side="right") + 1
+    indices = np.searchsorted(np.asarray(cortes, dtype=float), np.asarray(valores, dtype=float), side="right") + 1
     return np.array([f"range{i}" for i in indices])

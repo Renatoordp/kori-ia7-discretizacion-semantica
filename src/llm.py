@@ -1,11 +1,13 @@
+import hashlib
 import json
 import os
 import numpy as np
 from google import genai
 from google.genai import types
+from rutas import CARPETA_RESULTADOS
 
 MODELO = "gemini-3.8-flash"
-ARCHIVO_CACHE = "../resultados/llm_respuestas.json"
+ARCHIVO_CACHE = os.path.join(CARPETA_RESULTADOS, "llm_respuestas.json")
 
 
 def perfil(valores):
@@ -32,6 +34,14 @@ def construir_prompt(columna, descripcion, datos_perfil, k):
         "y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\n"
         'Responde solo con JSON con esta forma: {"cortes": [números], "etiquetas": [textos], "justificacion": "texto"}'
     )
+
+
+def huella(prompt):
+    return hashlib.sha256(f"{MODELO}\n{prompt}".encode("utf-8")).hexdigest()[:12]
+
+
+def clave_cache(columna, corrida, prompt):
+    return f"{columna}_corrida{corrida}_{huella(prompt)}"
 
 
 def validar(respuesta, k):
@@ -62,19 +72,32 @@ def guardar_cache(cache):
         json.dump(cache, archivo, ensure_ascii=False, indent=2)
 
 
-def proponer_cortes(valores, k, columna, descripcion, corrida, intentos=3):
-    cache = leer_cache()
-    clave = f"{columna}_corrida{corrida}"
-    if clave in cache:
-        return cache[clave]
-    prompt = construir_prompt(columna, descripcion, perfil(valores), k)
+def buscar_en_cache(cache, columna, corrida, prompt):
+    entrada = cache.get(clave_cache(columna, corrida, prompt))
+    if entrada:
+        return entrada
+    anterior = cache.get(f"{columna}_corrida{corrida}")
+    if anterior and anterior.get("prompt") == prompt and anterior.get("modelo") == MODELO:
+        return anterior
+    return None
+
+
+def consultar_con_reintentos(prompt, k, intentos):
     for intento in range(intentos):
         try:
-            respuesta = validar(consultar_gemini(prompt), k)
-            break
+            return validar(consultar_gemini(prompt), k)
         except (ValueError, KeyError, json.JSONDecodeError):
             if intento == intentos - 1:
                 raise
-    cache[clave] = {"modelo": MODELO, "prompt": prompt, **respuesta}
+
+
+def proponer_cortes(valores, k, columna, descripcion, corrida, intentos=3):
+    prompt = construir_prompt(columna, descripcion, perfil(valores), k)
+    cache = leer_cache()
+    entrada = buscar_en_cache(cache, columna, corrida, prompt)
+    if entrada:
+        return entrada
+    respuesta = consultar_con_reintentos(prompt, k, intentos)
+    cache[clave_cache(columna, corrida, prompt)] = {"modelo": MODELO, "corrida": corrida, "huella": huella(prompt), "prompt": prompt, **respuesta}
     guardar_cache(cache)
-    return cache[clave]
+    return cache[clave_cache(columna, corrida, prompt)]
