@@ -4,7 +4,7 @@ from db import conectar_desde_entorno, leer_vista
 from experimento import COLUMNAS, METODOS_BASE, SEMILLA, particionar
 from metodos import cortes_kmeans, asignar_grupos
 from evaluacion import metricas, metricas_por_clase, matriz_confusion
-from validacion import seleccionar_kmeans, leer_seleccion
+from validacion import seleccionar_kmeans, leer_seleccion, leer_validacion
 from llm import proponer_cortes
 from lector_csv import preparar_datos, revisar, clases_renombradas
 
@@ -38,32 +38,42 @@ def cargar_csv(datos, columna_valor, columna_ref):
 def configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada):
     guardada = leer_seleccion().get(nombre_columna) if usar_guardada else None
     if guardada:
-        return guardada
-    mejor, _ = seleccionar_kmeans(x_train.values, y_train.values, k, SEMILLA)
-    return mejor
+        return guardada, leer_validacion(nombre_columna), "guardada"
+    mejor, tabla = seleccionar_kmeans(x_train.values, y_train.values, k, SEMILLA)
+    return mejor, tabla, "en vivo"
 
 
 def calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada):
     clave = NOMBRES_METODOS[metodo]
     if clave == "llm":
         propuesta = proponer_cortes(x_train.values, k, nombre_columna, descripcion, 1)
-        return propuesta["cortes"], propuesta.get("etiquetas"), propuesta.get("justificacion"), f"modelo={propuesta['modelo']}"
+        return {"cortes": propuesta["cortes"], "etiquetas": propuesta.get("etiquetas"), "justificacion": propuesta.get("justificacion"), "hiperparametros": f"modelo={propuesta['modelo']}", "validacion": None}
     if clave == "kmeans":
-        configuracion = configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada)
-        texto = f"transformación={configuracion['transformacion']}, n_init={configuracion['n_init']} (validación cruzada de 5 pliegues)"
-        return list(cortes_kmeans(x_train.values, k, SEMILLA, **configuracion)), None, None, texto
-    return list(METODOS_BASE[clave](x_train.values, k)), None, None, ""
+        configuracion, tabla, origen = configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada)
+        texto = f"transformación={configuracion['transformacion']}, n_init={configuracion['n_init']} (validación cruzada de 5 pliegues, {origen})"
+        return {"cortes": list(cortes_kmeans(x_train.values, k, SEMILLA, **configuracion)), "etiquetas": None, "justificacion": None, "hiperparametros": texto, "validacion": tabla}
+    return {"cortes": list(METODOS_BASE[clave](x_train.values, k)), "etiquetas": None, "justificacion": None, "hiperparametros": "", "validacion": None}
+
+
+def tabla_particion(y_train, y_test):
+    tabla = pd.DataFrame({"entrenamiento": y_train.value_counts(), "prueba": y_test.value_counts()}).fillna(0).astype(int).sort_index()
+    tabla["% del total"] = (tabla.sum(axis=1) / tabla.values.sum() * 100).round(1)
+    tabla.index.name = "grupo de referencia"
+    return tabla.reset_index()
 
 
 def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada=True):
     x_train, x_test, y_train, y_test = particionar(datos, "valor")
-    cortes, etiquetas, justificacion, hiperparametros = calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada)
+    propuesta = calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada)
+    cortes = propuesta["cortes"]
     predichos = asignar_grupos(x_test.values, cortes)
     return {
         "cortes": [float(c) for c in cortes],
-        "etiquetas": etiquetas,
-        "justificacion": justificacion,
-        "hiperparametros": hiperparametros,
+        "etiquetas": propuesta["etiquetas"],
+        "justificacion": propuesta["justificacion"],
+        "hiperparametros": propuesta["hiperparametros"],
+        "validacion": propuesta["validacion"],
+        "particion": tabla_particion(y_train, y_test),
         "metricas": metricas(y_test.values, predichos, k),
         "por_clase": metricas_por_clase(y_test.values, predichos, k),
         "matriz": matriz_confusion(y_test.values, predichos, k),

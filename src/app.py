@@ -7,6 +7,13 @@ from estilos import CSS, encabezado, tarjeta_llm
 from lector_csv import leer_archivo, columnas_numericas, columnas_referencia, indice_referencia
 
 st.set_page_config(page_title="KORI · IA7", layout="wide")
+
+DESCRIPCION_METODOS = {
+    "cortes_iguales": "Característica: el valor numérico de la columna. Línea base sin aprendizaje: divide el rango [mínimo, máximo] del 70 % de entrenamiento en k intervalos del mismo ancho.",
+    "cuantiles": "Característica: el valor numérico de la columna. Línea base sin aprendizaje: corta en los cuantiles del 70 % de entrenamiento para que cada grupo tenga una proporción parecida de datos; si hay empates, se eliminan cortes repetidos.",
+    "kmeans": "Característica: el valor numérico de la columna, en escala lineal o logarítmica log(1+x) según la validación cruzada. Aprendizaje no supervisado (clustering 1D): k-means agrupa los valores del 70 % de entrenamiento y los cortes son los puntos medios entre centroides ordenados. Las etiquetas de referencia solo se usan para elegir los hiperparámetros y para evaluar.",
+    "llm": "Característica: un perfil estadístico del 70 % de entrenamiento (n, mínimo, máximo, media, percentiles 5, 25, 50, 75 y 95 y valores más frecuentes) junto con el nombre y la descripción de la columna. Gemini propone k − 1 cortes, una etiqueta por grupo y una justificación, sin ver las etiquetas de referencia.",
+}
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown(encabezado("Discretización semántica con IA", "Proyecto KORI · tema IA7 · Datos oficiales ENIGHUR 2024-2025 (INEC)", ["Cortes iguales", "Cuantiles", "k-means", "LLM (Gemini)"]), unsafe_allow_html=True)
 
@@ -104,6 +111,22 @@ def pestana_matriz(resultado):
     st.dataframe(resultado["por_clase"].style.format({"precision": "{:.3f}", "recall": "{:.3f}", "f1": "{:.3f}"}), hide_index=True, width="stretch")
 
 
+def pestana_datos_modelo(resultado, metodo):
+    particion = resultado["particion"]
+    columnas = st.columns(3)
+    columnas[0].metric("Entrenamiento (70 %)", f"{particion['entrenamiento'].sum():,}")
+    columnas[1].metric("Prueba (30 %)", f"{particion['prueba'].sum():,}")
+    columnas[2].metric("Semilla", "42")
+    st.markdown("#### Partición estratificada y balance de clases")
+    st.dataframe(particion, hide_index=True, width="stretch")
+    st.markdown("#### Característica y entrenamiento")
+    st.markdown(DESCRIPCION_METODOS[NOMBRES_METODOS[metodo]])
+    if resultado["validacion"] is not None:
+        st.markdown("#### Selección de hiperparámetros de k-means (validación cruzada de 5 pliegues dentro del 70 %)")
+        st.dataframe(resultado["validacion"].style.format({"f1_macro_cv_media": "{:.3f}", "f1_macro_cv_desv": "{:.3f}"}), hide_index=True, width="stretch")
+        st.markdown('<p class="leyenda">La primera fila es la configuración elegida (mayor F1 macro medio); con ella se reentrena con todo el 70 % y se evalúa una sola vez en el 30 %.</p>', unsafe_allow_html=True)
+
+
 def pestana_prediccion(resultado):
     texto = st.text_input("Escribe valores separados por coma", placeholder="Ejemplo: 300, 470, 1000")
     if texto:
@@ -154,9 +177,11 @@ if "resultado" in st.session_state:
     st.markdown(f"**{columna_usada.capitalize()}** · {metodo_usado} · {filas:,} registros")
     resultado = st.session_state["resultado"]
     mostrar_metricas(resultado)
-    grupos, matriz, prueba, comparacion = st.tabs(["Grupos", "Matriz de confusión", "Probar valores", "Comparar métodos"])
+    grupos, datos_modelo, matriz, prueba, comparacion = st.tabs(["Grupos", "Datos y modelo", "Matriz de confusión", "Probar valores", "Comparar métodos"])
     with grupos:
         pestana_grupos(resultado, referencia)
+    with datos_modelo:
+        pestana_datos_modelo(resultado, metodo_usado)
     with matriz:
         pestana_matriz(resultado)
     with prueba:
