@@ -71,10 +71,11 @@ python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 python src/experimento.py
+python src/figuras.py
 streamlit run src/app.py
 ```
 
-`resultados/resultados.csv` debe coincidir con la tabla de la sección siguiente.
+La prueba se completa cuando `experimento.py` actualiza los CSV de `resultados/`, `figuras.py` genera las 37 imágenes en `figuras/` y la interfaz abre en http://localhost:8501. Los resultados deben coincidir con la sección Resultados; como referencia, el F1 macro de k-means para precio debe redondear a 0,742 y el accuracy del LLM en precio a 0,863.
 
 ## Diseño experimental
 
