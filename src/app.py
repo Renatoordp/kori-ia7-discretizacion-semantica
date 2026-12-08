@@ -4,7 +4,7 @@ from evaluacion import matriz_porcentaje
 from experimento import COLUMNAS, CORTES_REFERENCIA
 from graficos_interactivos import histograma, mapa_calor, barras_comparacion
 from estilos import CSS, encabezado, tarjeta_llm
-from lector_csv import leer_archivo, columnas_numericas, columnas_referencia, indice_referencia, numero_clases
+from lector_csv import leer_archivo, columnas_numericas, columnas_referencia, indice_referencia
 
 st.set_page_config(page_title="KORI · IA7", layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
@@ -21,20 +21,28 @@ def panel_datos():
     if archivo is None:
         return {"fuente": "csv", "datos": None}
     datos = leer_csv_subido(archivo.getvalue())
-    numericas = columnas_numericas(datos)
+    todas = st.sidebar.checkbox("Mostrar todas las columnas", help="Úsalo si la columna que quieres no aparece en la lista detectada.")
+    numericas = columnas_numericas(datos, todas)
     if not numericas:
-        st.sidebar.error("El archivo no tiene columnas numéricas.")
+        st.sidebar.error("No se detectaron columnas numéricas. Marca «Mostrar todas las columnas» para elegirla manualmente.")
         return {"fuente": "csv", "datos": None}
     columna_valor = st.sidebar.selectbox("Columna numérica", numericas)
-    referencias = columnas_referencia(datos, columna_valor)
+    referencias = columnas_referencia(datos, columna_valor, todas)
     if not referencias:
-        st.sidebar.error("El archivo no tiene una columna con los grupos de referencia.")
+        st.sidebar.error("No se detectó una columna con los grupos de referencia. Marca «Mostrar todas las columnas» para elegirla manualmente.")
         return {"fuente": "csv", "datos": None}
     columna_ref = st.sidebar.selectbox("Columna de referencia", referencias, index=indice_referencia(referencias))
-    k = numero_clases(datos, columna_ref)
-    st.sidebar.caption(f"Número de grupos (k): {k}, según la columna de referencia")
+    tabla, avisos, errores = cargar_csv(datos, columna_valor, columna_ref)
+    for aviso in avisos:
+        st.sidebar.warning(aviso)
+    for error in errores:
+        st.sidebar.error(error)
+    if errores:
+        return {"fuente": "csv", "datos": None}
+    k = int(tabla["rango_ref"].nunique())
+    st.sidebar.caption(f"Número de grupos (k): {k}, según la columna de referencia · {len(tabla):,} filas válidas")
     descripcion = st.sidebar.text_area("Descripción para el LLM", "")
-    return {"fuente": "csv", "datos": datos, "columna_valor": columna_valor, "columna_ref": columna_ref, "k": k, "descripcion": descripcion, "columna": columna_valor}
+    return {"fuente": "csv", "datos": tabla, "k": k, "descripcion": descripcion, "columna": columna_valor}
 
 
 @st.cache_data
@@ -50,7 +58,7 @@ def panel_metodo():
 def obtener_datos(config):
     if config["fuente"] == "mysql":
         return cargar_columna_mysql(config["columna"])
-    return cargar_csv(config["datos"], config["columna_valor"], config["columna_ref"]), config["k"], config["descripcion"]
+    return config["datos"], config["k"], config["descripcion"]
 
 
 def mostrar_metricas(resultado):
@@ -111,12 +119,11 @@ def pestana_comparacion(config):
     if st.button("Comparar los 4 métodos"):
         with st.spinner("Ejecutando los 4 métodos..."):
             datos, k, descripcion = obtener_datos(config)
-            try:
-                st.session_state["comparacion"] = comparar_metodos(datos, k, config["columna"], descripcion, config["fuente"] == "mysql")
-            except KeyError as error:
-                avisar_error_llm(error)
+            st.session_state["comparacion"] = comparar_metodos(datos, k, config["columna"], descripcion, config["fuente"] == "mysql")
     if "comparacion" in st.session_state:
-        tabla = st.session_state["comparacion"]
+        tabla, omitidos = st.session_state["comparacion"]
+        for omitido in omitidos:
+            st.warning(f"Se omitió {omitido}. Para datos nuevos el LLM necesita GEMINI_API_KEY en el archivo .env o en los Secrets de Streamlit; los demás métodos se compararon igual.")
         metrica = st.segmented_control("Métrica", ["F1 macro", "Precisión macro", "Recall macro", "Accuracy", "Kappa", "ARI"], default="F1 macro")
         st.plotly_chart(barras_comparacion(tabla, metrica), width="stretch")
         st.dataframe(tabla.style.format({"Accuracy": "{:.1%}", "Precisión macro": "{:.3f}", "Recall macro": "{:.3f}", "F1 macro": "{:.3f}", "Kappa": "{:.3f}", "ARI": "{:.3f}", "Grupo mayor": "{:.1%}"}), hide_index=True, width="stretch")
@@ -137,7 +144,9 @@ if ejecutar:
                 st.session_state["resultado"] = ejecutar_discretizacion(datos, k, metodo, config["columna"], descripcion, config["fuente"] == "mysql")
                 st.session_state["titulo"] = (metodo, config["columna"], len(datos), CORTES_REFERENCIA.get(config["columna"]) if config["fuente"] == "mysql" else None)
                 st.session_state.pop("comparacion", None)
-            except KeyError as error:
+            except Exception as error:
+                if NOMBRES_METODOS[metodo] != "llm":
+                    raise
                 avisar_error_llm(error)
 
 if "resultado" in st.session_state:

@@ -6,7 +6,7 @@ from metodos import cortes_kmeans, asignar_grupos
 from evaluacion import metricas, metricas_por_clase, matriz_confusion
 from validacion import seleccionar_kmeans, leer_seleccion
 from llm import proponer_cortes
-from lector_csv import preparar_datos
+from lector_csv import preparar_datos, revisar, clases_renombradas
 
 NOMBRES_METODOS = {
     "Cortes iguales": "cortes_iguales",
@@ -27,7 +27,12 @@ def cargar_columna_mysql(nombre_columna):
 
 
 def cargar_csv(datos, columna_valor, columna_ref):
-    return preparar_datos(datos, columna_valor, columna_ref)
+    tabla, nombres = preparar_datos(datos, columna_valor, columna_ref)
+    avisos, errores = revisar(tabla, len(datos))
+    renombradas = clases_renombradas(nombres)
+    if renombradas:
+        avisos.append("Grupos renombrados por orden: " + ", ".join(f"{original} → {nuevo}" for original, nuevo in renombradas.items()))
+    return tabla, avisos, errores
 
 
 def configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada):
@@ -86,10 +91,23 @@ def clasificar_valores(valores, cortes, etiquetas):
     return pd.DataFrame({"valor": valores, "grupo": grupos, "etiqueta": nombres})
 
 
+def ejecutar_si_es_posible(datos, k, metodo, nombre_columna, descripcion, usar_guardada):
+    try:
+        return ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada), None
+    except Exception as error:
+        if NOMBRES_METODOS[metodo] != "llm":
+            raise
+        motivo = "falta GEMINI_API_KEY" if isinstance(error, KeyError) else str(error)
+        return None, f"{metodo} ({motivo})"
+
+
 def comparar_metodos(datos, k, nombre_columna, descripcion, usar_guardada=True):
-    filas = []
+    filas, omitidos = [], []
     for metodo in NOMBRES_METODOS:
-        resultado = ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada)
+        resultado, error = ejecutar_si_es_posible(datos, k, metodo, nombre_columna, descripcion, usar_guardada)
+        if error:
+            omitidos.append(error)
+            continue
         m = resultado["metricas"]
         filas.append({
             "Método": metodo,
@@ -103,4 +121,4 @@ def comparar_metodos(datos, k, nombre_columna, descripcion, usar_guardada=True):
             "Grupos vacíos": m["grupos_vacios"],
             "Grupo mayor": m["grupo_mayor_pct"],
         })
-    return pd.DataFrame(filas)
+    return pd.DataFrame(filas), omitidos

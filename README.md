@@ -5,7 +5,9 @@
 **Grupo:** G<número> · **Integrantes:** Martina Macas, Martín Ordóñez, Samuel Villacís
 **Video:** <enlace> · **Artículo:** `IA_IA7_G<número>.pdf`
 
-KORI necesita convertir columnas numéricas (edad, ingresos, tiempo, precio) en grupos con significado para un usuario no técnico. Este proyecto compara cuatro métodos de discretización frente a rangos de referencia oficiales de Ecuador, usando datos de la **ENIGHUR 2024–2025 del INEC**.
+KORI necesita convertir columnas numéricas (edad, ingresos, tiempo, precio) en grupos con significado para un usuario no técnico. Este proyecto compara cuatro métodos de discretización frente a rangos de referencia, usando datos de la **ENIGHUR 2024–2025 del INEC**. Los rangos de edad, ingreso y horas provienen de fuentes oficiales de Ecuador; los de precio, de criterio experto.
+
+**App en línea:** <enlace de Streamlit Community Cloud>
 
 | Método | Tipo |
 |---|---|
@@ -45,10 +47,13 @@ Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultad
 
 En la interfaz, elegir **Subir CSV** y cargar `datos_prueba/ingreso_cuenta_propia.csv`. La app lee los encabezados y muestra dos desplegables:
 
-- **Columna numérica:** solo columnas cuyos valores son números (también reconoce números guardados como texto, como `12,50`, `1.234,56` o `$ 40`). Se excluyen identificadores y columnas con pocos valores distintos.
-- **Columna de referencia:** columnas con entre 2 y 20 grupos; si existe `rango_ref`, viene preseleccionada. Si los grupos no se llaman `range1`, `range2`, …, se ordenan por la mediana de la columna numérica y se renombran así.
+- **Columna numérica:** columnas cuyos valores son números, también si están guardados como texto (`12,50`, `1.234,56`, `$ 40`). Se ocultan identificadores y columnas con 20 valores distintos o menos.
+- **Columna de referencia:** columnas con entre 2 y 20 grupos; si existe `rango_ref`, viene preseleccionada.
+- **Mostrar todas las columnas:** permite elegir manualmente una columna que la detección descartó.
 
-El número de grupos (k) se toma de la columna de referencia. Acepta archivos separados por coma o por punto y coma. Flujo: subir archivo → elegir `ingreso_cuenta_propia` → confirmar `rango_ref` → Ejecutar. Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché.
+Al elegir las columnas, la app limpia los datos (descarta celdas vacías, texto no numérico e infinitos) y calcula k con los grupos que quedan. Los grupos se renombran a `range1`, `range2`, … conservando su orden: por el número si ya se llaman `rangeN` (por ejemplo, `range1` y `range3` pasan a `range1` y `range2`) o por la mediana de la columna numérica si tienen otros nombres. Se avisa de cada cambio. No se ejecuta si hay menos de 2 grupos o algún grupo con menos de 10 casos, porque no alcanzarían para la partición 70/30 y la validación cruzada.
+
+Acepta archivos separados por coma o por punto y coma. Flujo: subir archivo → elegir `ingreso_cuenta_propia` → confirmar `rango_ref` → Ejecutar. Con k-means, los valores 100, 500, 1500 y 4000 caen en `range1`, `range2`, `range3` y `range4` (pestaña Probar valores). Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché. Sin clave, «Comparar los 4 métodos» compara los otros tres y avisa que omitió el LLM.
 
 ### Prueba desde una copia limpia
 
@@ -140,10 +145,12 @@ Ambas tablas se relacionan por `Identif_hog`.
 
 | Variable | Rangos de referencia | Fuente |
 |---|---|---|
-| Edad (15+) | 15–24, 25–34, 35–44, 45–64, 65+ | INEC, Boletín Técnico ENEMDU III-2025, Tabla 1 |
-| Ingreso asalariado | < 1, 1–2, 2–3, > 3 SBU (SBU = USD 470) | Ministerio del Trabajo, Acuerdo MDT-2024-300 |
-| Horas semanales | < 30, 30–39, 40, 41–60, > 60 | Código del Trabajo, Art. 47 y 47.1 |
-| Precio por compra | < USD 1, 1–5, 5–20, > 20 | Criterio de experto |
+| Edad (15+, años cumplidos) | 15–24, 25–34, 35–44, 45–64, 65 o más | INEC, Boletín Técnico ENEMDU III-2025, Tabla 1 |
+| Ingreso asalariado (USD) | menos de 470; 470 a menos de 940; 940 a menos de 1 410; 1 410 o más (< 1, 1 a < 2, 2 a < 3, ≥ 3 SBU; SBU = USD 470) | Ministerio del Trabajo, Acuerdo MDT-2024-300 |
+| Horas semanales | menos de 30; 30 a menos de 40; exactamente 40; más de 40 hasta 60; más de 60 | Código del Trabajo, Art. 47 y 47.1 |
+| Precio por compra (USD) | menos de 1; 1 a menos de 5; 5 a menos de 20; 20 o más | Criterio de experto |
+
+Los límites son los mismos de las vistas `v_*_ref` en `sql/kori_ia7.sql`: un valor igual a un límite pertenece al grupo superior.
 
 **Limpieza:** celdas vacías y el código `-1` ("no informa") pasan a `NULL`; no se eliminan registros. Cada variable usa solo sus filas con dato. En horas se excluyen 0 h y más de 112 h (53 casos). En precio se usa una muestra fija de 100 000 compras (`datos/v_precio_ref.csv`).
 
