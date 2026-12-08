@@ -56,7 +56,7 @@ def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_
     cortes, etiquetas, justificacion, hiperparametros = calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada)
     predichos = asignar_grupos(x_test.values, cortes)
     return {
-        "cortes": [round(float(c), 2) for c in cortes],
+        "cortes": [float(c) for c in cortes],
         "etiquetas": etiquetas,
         "justificacion": justificacion,
         "hiperparametros": hiperparametros,
@@ -67,12 +67,16 @@ def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_
     }
 
 
+def formato_corte(corte):
+    return f"{round(float(corte), 2):g}"
+
+
 def tabla_grupos(cortes, etiquetas):
     limites = [-np.inf] + list(cortes) + [np.inf]
     filas = []
     for i in range(len(limites) - 1):
-        desde = "" if np.isinf(limites[i]) else f"desde {limites[i]:g}"
-        hasta = "" if np.isinf(limites[i + 1]) else f"menos de {limites[i + 1]:g}"
+        desde = "" if np.isinf(limites[i]) else f"desde {formato_corte(limites[i])}"
+        hasta = "" if np.isinf(limites[i + 1]) else f"menos de {formato_corte(limites[i + 1])}"
         filas.append({"grupo": f"range{i + 1}", "etiqueta": etiquetas[i] if etiquetas else "", "rango": " y ".join(t for t in (desde, hasta) if t)})
     return pd.DataFrame(filas)
 
@@ -90,7 +94,7 @@ def comparar_metodos(datos, k, nombre_columna, descripcion, usar_guardada=True):
         m = resultado["metricas"]
         filas.append({
             "Método": metodo,
-            "Cortes": ", ".join(f"{c:g}" for c in resultado["cortes"]),
+            "Cortes": ", ".join(formato_corte(c) for c in resultado["cortes"]),
             "Accuracy": m["accuracy"],
             "Precisión macro": m["precision_macro"],
             "Recall macro": m["recall_macro"],
