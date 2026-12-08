@@ -110,13 +110,26 @@ def clasificar_valores(valores, cortes, etiquetas):
     return pd.DataFrame({"valor": valores, "grupo": grupos, "etiqueta": nombres})
 
 
+MOTIVOS_LLM = {
+    429: "se alcanzó el límite de consultas de Gemini; vuelve a intentar más tarde",
+    503: "Gemini está saturado en este momento; vuelve a intentar más tarde",
+}
+
+
+def motivo_error_llm(error):
+    if isinstance(error, KeyError):
+        return "falta GEMINI_API_KEY en el archivo .env o en los Secrets de Streamlit"
+    codigo = getattr(error, "code", None)
+    return MOTIVOS_LLM.get(codigo, f"Gemini no respondió ({codigo or type(error).__name__})")
+
+
 def ejecutar_si_es_posible(datos, k, metodo, nombre_columna, descripcion, usar_guardada):
     try:
         return ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_guardada), None
     except Exception as error:
         if NOMBRES_METODOS[metodo] != "llm":
             raise
-        motivo = "falta GEMINI_API_KEY" if isinstance(error, KeyError) else f"Gemini no disponible: {getattr(error, 'code', type(error).__name__)}"
+        motivo = motivo_error_llm(error)
         return None, f"{metodo} ({motivo})"
 
 

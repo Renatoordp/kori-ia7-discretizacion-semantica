@@ -1,5 +1,5 @@
 import streamlit as st
-from servicio import NOMBRES_METODOS, cargar_columna_mysql, cargar_csv, ejecutar_discretizacion, tabla_grupos, clasificar_valores, comparar_metodos
+from servicio import NOMBRES_METODOS, motivo_error_llm, cargar_columna_mysql, cargar_csv, ejecutar_discretizacion, tabla_grupos, clasificar_valores, comparar_metodos
 from evaluacion import matriz_porcentaje
 from experimento import COLUMNAS, CORTES_REFERENCIA
 from graficos_interactivos import histograma, mapa_calor, barras_comparacion
@@ -135,7 +135,7 @@ def pestana_prediccion(resultado):
 
 
 def avisar_error_llm(error):
-    st.error(f"No se pudo consultar al LLM ({error}). Para datos nuevos se necesita GEMINI_API_KEY en el archivo .env o en los Secrets de Streamlit.")
+    st.error(f"No se pudo consultar al LLM: {motivo_error_llm(error)}.")
 
 
 def pestana_comparacion(config):
@@ -146,7 +146,7 @@ def pestana_comparacion(config):
     if "comparacion" in st.session_state:
         tabla, omitidos = st.session_state["comparacion"]
         for omitido in omitidos:
-            st.warning(f"Se omitió {omitido}. Para datos nuevos el LLM necesita GEMINI_API_KEY en el archivo .env o en los Secrets de Streamlit; los demás métodos se compararon igual.")
+            st.warning(f"Se omitió {omitido}. Los demás métodos se compararon igual.")
         metrica = st.segmented_control("Métrica", ["F1 macro", "Precisión macro", "Recall macro", "Accuracy", "Kappa", "ARI"], default="F1 macro")
         st.plotly_chart(barras_comparacion(tabla, metrica), width="stretch")
         st.dataframe(tabla.style.format({"Accuracy": "{:.1%}", "Precisión macro": "{:.3f}", "Recall macro": "{:.3f}", "F1 macro": "{:.3f}", "Kappa": "{:.3f}", "ARI": "{:.3f}", "Grupo mayor": "{:.1%}"}), hide_index=True, width="stretch")
