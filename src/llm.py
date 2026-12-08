@@ -1,13 +1,17 @@
 import hashlib
 import json
 import os
+import time
 import numpy as np
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from rutas import CARPETA_RESULTADOS
 
 MODELO = "gemini-3.8-flash"
 ARCHIVO_CACHE = os.path.join(CARPETA_RESULTADOS, "llm_respuestas.json")
+ESPERA_INICIAL = 5
+INTENTOS_SERVIDOR = 6
+TIEMPO_MAXIMO_MS = 90000
 
 
 def perfil(valores):
@@ -53,7 +57,7 @@ def validar(respuesta, k):
 
 
 def consultar_gemini(prompt):
-    cliente = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    cliente = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(timeout=TIEMPO_MAXIMO_MS))
     configuracion = types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0)
     respuesta = cliente.models.generate_content(model=MODELO, contents=prompt, config=configuracion)
     return json.loads(respuesta.text)
@@ -82,22 +86,39 @@ def buscar_en_cache(cache, columna, corrida, prompt):
     return None
 
 
-def consultar_con_reintentos(prompt, k, intentos):
-    for intento in range(intentos):
+def es_temporal(error):
+    if isinstance(error, errors.ClientError):
+        return error.code == 429
+    return True
+
+
+def consultar_con_reintentos(prompt, k, intentos, reintentos_servidor=INTENTOS_SERVIDOR):
+    fallos_respuesta, fallos_servidor = 0, 0
+    while True:
         try:
             return validar(consultar_gemini(prompt), k)
         except (ValueError, KeyError, json.JSONDecodeError):
-            if intento == intentos - 1:
+            fallos_respuesta += 1
+            if fallos_respuesta >= intentos:
                 raise
+        except Exception as error:
+            if not es_temporal(error) or fallos_servidor >= reintentos_servidor:
+                raise
+            espera = ESPERA_INICIAL * 2 ** fallos_servidor
+            print(f"  Gemini no respondió ({type(error).__name__}); reintento en {espera} s")
+            time.sleep(espera)
+            fallos_servidor += 1
 
 
-def proponer_cortes(valores, k, columna, descripcion, corrida, intentos=3):
+def proponer_cortes(valores, k, columna, descripcion, corrida, intentos=3, solo_cache=False, reintentos_servidor=INTENTOS_SERVIDOR):
     prompt = construir_prompt(columna, descripcion, perfil(valores), k)
     cache = leer_cache()
     entrada = buscar_en_cache(cache, columna, corrida, prompt)
     if entrada:
         return entrada
-    respuesta = consultar_con_reintentos(prompt, k, intentos)
+    if solo_cache:
+        raise LookupError("respuesta no guardada")
+    respuesta = consultar_con_reintentos(prompt, k, intentos, reintentos_servidor)
     cache[clave_cache(columna, corrida, prompt)] = {"modelo": MODELO, "corrida": corrida, "huella": huella(prompt), "prompt": prompt, **respuesta}
     guardar_cache(cache)
     return cache[clave_cache(columna, corrida, prompt)]

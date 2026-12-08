@@ -11,7 +11,9 @@ MINIMO_POR_CLASE = 10
 
 
 def leer_archivo(contenido):
-    return pd.read_csv(io.BytesIO(contenido), sep=None, engine="python", dtype=str, encoding_errors="replace")
+    datos = pd.read_csv(io.BytesIO(contenido), sep=None, engine="python", dtype=str, encoding="utf-8-sig", encoding_errors="replace")
+    datos.columns = [str(c).strip() for c in datos.columns]
+    return datos
 
 
 def convertir_numero(serie):

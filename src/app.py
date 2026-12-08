@@ -97,7 +97,7 @@ def pestana_grupos(resultado, referencia):
     with derecha:
         st.markdown("#### Distribución y cortes")
         st.plotly_chart(histograma(resultado["x_train"].values, resultado["cortes"], referencia), width="stretch")
-        leyenda = "Rojo: cortes del método · Verde punteado: rangos de referencia oficiales" if referencia else "Rojo: cortes del método"
+        leyenda = "Rojo: cortes del método · Verde punteado: límites de la columna de referencia"
         st.markdown(f'<p class="leyenda">{leyenda}</p>', unsafe_allow_html=True)
 
 
@@ -165,7 +165,7 @@ if ejecutar:
             datos, k, descripcion = obtener_datos(config)
             try:
                 st.session_state["resultado"] = ejecutar_discretizacion(datos, k, metodo, config["columna"], descripcion, config["fuente"] == "mysql")
-                st.session_state["titulo"] = (metodo, config["columna"], len(datos), CORTES_REFERENCIA.get(config["columna"]) if config["fuente"] == "mysql" else None)
+                st.session_state["titulo"] = (metodo, config["columna"], len(datos), CORTES_REFERENCIA.get(config["columna"]) if config["fuente"] == "mysql" else st.session_state["resultado"]["referencia"])
                 st.session_state.pop("comparacion", None)
             except Exception as error:
                 if NOMBRES_METODOS[metodo] != "llm":

@@ -8,6 +8,8 @@ from validacion import seleccionar_kmeans, leer_seleccion, leer_validacion
 from llm import proponer_cortes
 from lector_csv import preparar_datos, revisar, clases_renombradas
 
+REINTENTOS_INTERFAZ = 1
+
 NOMBRES_METODOS = {
     "Cortes iguales": "cortes_iguales",
     "Cuantiles": "cuantiles",
@@ -46,13 +48,19 @@ def configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada):
 def calcular_cortes(metodo, x_train, y_train, k, nombre_columna, descripcion, usar_guardada):
     clave = NOMBRES_METODOS[metodo]
     if clave == "llm":
-        propuesta = proponer_cortes(x_train.values, k, nombre_columna, descripcion, 1)
+        propuesta = proponer_cortes(x_train.values, k, nombre_columna, descripcion, 1, reintentos_servidor=REINTENTOS_INTERFAZ)
         return {"cortes": propuesta["cortes"], "etiquetas": propuesta.get("etiquetas"), "justificacion": propuesta.get("justificacion"), "hiperparametros": f"modelo={propuesta['modelo']}", "validacion": None}
     if clave == "kmeans":
         configuracion, tabla, origen = configuracion_kmeans(nombre_columna, x_train, y_train, k, usar_guardada)
         texto = f"transformación={configuracion['transformacion']}, n_init={configuracion['n_init']} (validación cruzada de 5 pliegues, {origen})"
         return {"cortes": list(cortes_kmeans(x_train.values, k, SEMILLA, **configuracion)), "etiquetas": None, "justificacion": None, "hiperparametros": texto, "validacion": tabla}
     return {"cortes": list(METODOS_BASE[clave](x_train.values, k)), "etiquetas": None, "justificacion": None, "hiperparametros": "", "validacion": None}
+
+
+def cortes_de_referencia(x_train, y_train):
+    minimos = x_train.groupby(y_train).min()
+    orden = sorted(minimos.index, key=lambda clase: int(clase.replace("range", "")))
+    return [float(minimos[clase]) for clase in orden[1:]]
 
 
 def tabla_particion(y_train, y_test):
@@ -74,6 +82,7 @@ def ejecutar_discretizacion(datos, k, metodo, nombre_columna, descripcion, usar_
         "hiperparametros": propuesta["hiperparametros"],
         "validacion": propuesta["validacion"],
         "particion": tabla_particion(y_train, y_test),
+        "referencia": cortes_de_referencia(x_train, y_train),
         "metricas": metricas(y_test.values, predichos, k),
         "por_clase": metricas_por_clase(y_test.values, predichos, k),
         "matriz": matriz_confusion(y_test.values, predichos, k),
@@ -107,7 +116,7 @@ def ejecutar_si_es_posible(datos, k, metodo, nombre_columna, descripcion, usar_g
     except Exception as error:
         if NOMBRES_METODOS[metodo] != "llm":
             raise
-        motivo = "falta GEMINI_API_KEY" if isinstance(error, KeyError) else str(error)
+        motivo = "falta GEMINI_API_KEY" if isinstance(error, KeyError) else f"Gemini no disponible: {getattr(error, 'code', type(error).__name__)}"
         return None, f"{metodo} ({motivo})"
 
 

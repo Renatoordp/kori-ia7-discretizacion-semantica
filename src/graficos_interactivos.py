@@ -12,7 +12,7 @@ def histograma(valores, cortes, referencia=None):
     figura = go.Figure(go.Histogram(x=valores[valores <= limite], nbinsx=60, marker_color=AZUL, opacity=0.85, name="Datos"))
     for corte in referencia or []:
         if corte <= limite:
-            figura.add_vline(x=corte, line=dict(color=VERDE, dash="dot", width=2))
+            figura.add_vline(x=corte, line=dict(color=VERDE, dash="dot", width=2), annotation_text=f"{round(float(corte), 2):g}", annotation_position="top", annotation=dict(yshift=-18, font=dict(color=VERDE)))
     for corte in cortes:
         if corte <= limite:
             figura.add_vline(x=corte, line=dict(color=ROJO, dash="dash", width=2), annotation_text=f"{round(float(corte), 2):g}", annotation_position="top")
