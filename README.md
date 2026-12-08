@@ -2,12 +2,19 @@
 
 **Universidad del Azuay · Inteligencia Artificial · Ciclo agosto–diciembre 2026**
 **Docente:** Marcos Orellana
-**Grupo:** G<número> · **Integrantes:** Martina Macas, Martín Ordóñez, Samuel Villacís
-**Video:** <enlace> · **Artículo:** `IA_IA7_G<número>.pdf`
+**Grupo:** IA7
+
+| Integrante | Correo |
+|---|---|
+| Martina Macas | macas.martina@es.uazuay.edu.ec |
+| Martín Ordóñez | martin.ordonez@es.uazuay.edu.ec |
+| Samuel Villacís | samuel.villacis@es.uazuay.edu.ec |
+
+**App en línea:** https://kori-ia7.streamlit.app/
+
+**Artículo:** se entrega por separado (formato Springer LNCS). **Video:** pendiente.
 
 KORI necesita convertir columnas numéricas (edad, ingresos, tiempo, precio) en grupos con significado para un usuario no técnico. Este proyecto compara cuatro métodos de discretización frente a rangos de referencia, usando datos de la **ENIGHUR 2024–2025 del INEC**. Los rangos de edad, ingreso y horas provienen de fuentes oficiales de Ecuador; los de precio, de criterio experto.
-
-**App en línea:** <enlace de Streamlit Community Cloud>
 
 | Método | Tipo |
 |---|---|
@@ -31,7 +38,7 @@ streamlit run src/app.py
 
 En Linux o macOS se activa el entorno con `source venv/bin/activate`.
 
-Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultados/llm_respuestas.json`, así que **no se necesita MySQL ni una API key** para reproducir los resultados. La interfaz publicada en Streamlit Community Cloud usa los mismos archivos.
+Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultados/llm_respuestas.json`, así que **no se necesita MySQL ni una API key** para reproducir los resultados. La interfaz publicada en Streamlit Community Cloud (https://kori-ia7.streamlit.app/) usa los mismos archivos.
 
 ### Qué genera cada script
 
