@@ -46,6 +46,9 @@ Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultad
 |---|---|
 | `src/experimento.py` | `resultados/resultados.csv` (métricas globales), `resultados/resultados_por_clase.csv` (precisión, recall, F1 y soporte por grupo), `resultados/validacion_kmeans.csv` (validación cruzada de k-means), `resultados/kmeans_seleccion.json` (configuración elegida), `resultados/matriz_<columna>_<método>.csv` y `_pct.csv` (matrices absolutas y en % por grupo real) |
 | `src/figuras.py` | `figuras/matriz_*.png`, `figuras/matriz_*_pct.png`, `figuras/cortes_<columna>.png`, `figuras/resumen_f1.png` (300 dpi) |
+| `src/repeticiones.py` | `resultados/repeticiones.csv` y `repeticiones_resumen.csv`: las mismas métricas con 10 semillas de partición (media y desviación) |
+| `src/intervalos.py` | `resultados/intervalos_bootstrap.csv`: intervalos de confianza al 95 % (1 000 remuestreos bootstrap del conjunto de prueba) |
+| `src/figuras_articulo.py` | `figuras/articulo_f1_intervalos.png` y `figuras/articulo_matriz_precio_kmeans.png` (figuras 1 y 2 del artículo) |
 | `src/exportar_vistas.py` | `datos/v_*_ref.csv` desde MySQL (solo para reconstruir los datos) |
 | `src/app.py` | Interfaz Streamlit: un método, comparación de los cuatro y carga de CSV propio con detección de columnas (`src/lector_csv.py`) |
 | `sql/kori_ia7.sql` | Tablas `hogares`, `personas`, `compras` y vistas `v_*_ref` en MySQL |
@@ -72,6 +75,9 @@ venv\Scripts\activate
 pip install -r requirements.txt
 python src/experimento.py
 python src/figuras.py
+python src/repeticiones.py --sin-llm
+python src/intervalos.py
+python src/figuras_articulo.py
 streamlit run src/app.py
 ```
 
