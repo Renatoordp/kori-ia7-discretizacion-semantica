@@ -4,7 +4,7 @@
 
 **Docente:** Marcos Orellana
 
-**Grupo:** IA7
+**Tema:** IA07 · **Grupo:** G07
 
 | Integrante | Correo |
 |---|---|
@@ -51,6 +51,7 @@ Los datos ya procesados están en `datos/` y las respuestas del LLM en `resultad
 | `src/experimento.py` | `resultados/resultados.csv` (métricas globales), `resultados/resultados_por_clase.csv` (precisión, recall, F1 y soporte por grupo), `resultados/validacion_kmeans.csv` (validación cruzada de k-means), `resultados/kmeans_seleccion.json` (configuración elegida), `resultados/matriz_<columna>_<método>.csv` y `_pct.csv` (matrices absolutas y en % por grupo real) |
 | `src/figuras.py` | `figuras/matriz_*.png`, `figuras/matriz_*_pct.png`, `figuras/cortes_<columna>.png`, `figuras/resumen_f1.png` (300 dpi) |
 | `src/repeticiones.py` | `resultados/repeticiones.csv` y `repeticiones_resumen.csv`: las mismas métricas con 10 semillas de partición (media y desviación) |
+| `src/cortes_fijos.py` | Análisis complementario del LLM: agrega a `repeticiones.csv` y `repeticiones_resumen.csv` las filas `llm_cortes_fijos` de horas y precio (cortes de la corrida 1 de Gemini, sin nuevas consultas, evaluados en las 10 particiones) |
 | `src/intervalos.py` | `resultados/intervalos_bootstrap.csv`: intervalos de confianza al 95 % (1 000 remuestreos bootstrap del conjunto de prueba) |
 | `src/figuras_articulo.py` | `figuras/articulo_f1_intervalos.png` y `figuras/articulo_matriz_precio_kmeans.png` (figuras 1 y 2 del artículo) |
 | `src/exportar_vistas.py` | `datos/v_*_ref.csv` desde MySQL (solo para reconstruir los datos) |
@@ -80,12 +81,13 @@ pip install -r requirements.txt
 python src/experimento.py
 python src/figuras.py
 python src/repeticiones.py
+python src/cortes_fijos.py
 python src/intervalos.py
 python src/figuras_articulo.py
 streamlit run src/app.py
 ```
 
-La prueba se completa cuando `experimento.py` actualiza los CSV de `resultados/`, `figuras.py` genera 37 imágenes en `figuras/` (39 con las dos de `figuras_articulo.py`) y la interfaz abre en http://localhost:8501. Los resultados deben coincidir con la sección Resultados; como referencia, el F1 macro de k-means para precio debe redondear a 0,742 y el accuracy del LLM en precio a 0,863. `repeticiones.py` toma las respuestas del LLM de `resultados/llm_respuestas.json`, así que no necesita API key; con `--sin-llm` omite el LLM y el resumen queda sin esa fila.
+La prueba se completa cuando `experimento.py` actualiza los CSV de `resultados/`, `figuras.py` genera 37 imágenes en `figuras/` (39 con las dos de `figuras_articulo.py`) y la interfaz abre en http://localhost:8501. Los resultados deben coincidir con la sección Resultados; como referencia, el F1 macro de k-means para precio debe redondear a 0,742 y el accuracy del LLM en precio a 0,863. `repeticiones.py` toma las respuestas del LLM de `resultados/llm_respuestas.json`, así que no necesita API key; con `--sin-llm` omite el LLM y el resumen queda sin esa fila. `cortes_fijos.py` es un análisis complementario: toma los cortes que Gemini propuso con la partición de semilla 42 y los evalúa en las diez particiones de prueba, sin consultar de nuevo al LLM, para medir cuánto varían sus métricas en horas y precio. Se ejecuta después de `repeticiones.py` porque agrega sus filas (`llm_cortes_fijos`) a los mismos archivos.
 
 ## Diseño experimental
 
