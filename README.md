@@ -1,7 +1,9 @@
 # Discretización semántica con IA — Proyecto KORI (IA7)
 
 **Universidad del Azuay · Inteligencia Artificial · Ciclo agosto–diciembre 2026**
+
 **Docente:** Marcos Orellana
+
 **Grupo:** IA7
 
 | Integrante | Correo |
@@ -12,7 +14,9 @@
 
 **App en línea:** https://kori-ia7.streamlit.app/
 
-**Artículo:** se entrega por separado (formato Springer LNCS). **Video:** pendiente.
+**Video:** https://www.youtube.com/watch?v=VTjutPAhtp4
+
+**Artículo:** se entrega por separado (formato Springer LNCS).
 
 KORI necesita convertir columnas numéricas (edad, ingresos, tiempo, precio) en grupos con significado para un usuario no técnico. Este proyecto compara cuatro métodos de discretización frente a rangos de referencia, usando datos de la **ENIGHUR 2024–2025 del INEC**. Los rangos de edad, ingreso y horas provienen de fuentes oficiales de Ecuador; los de precio, de criterio experto.
 
@@ -63,7 +67,7 @@ En la interfaz, elegir **Subir CSV** y cargar `datos_prueba/ingreso_cuenta_propi
 
 Al elegir las columnas, la app limpia los datos (descarta celdas vacías, texto no numérico e infinitos) y calcula k con los grupos que quedan. Los grupos se renombran a `range1`, `range2`, … conservando su orden: por el número si ya se llaman `rangeN` (por ejemplo, `range1` y `range3` pasan a `range1` y `range2`) o por la mediana de la columna numérica si tienen otros nombres. Se avisa de cada cambio. No se ejecuta si hay menos de 2 grupos o algún grupo con menos de 10 casos, porque no alcanzarían para la partición 70/30 y la validación cruzada.
 
-Acepta archivos separados por coma o por punto y coma. Flujo: subir archivo → elegir `ingreso_cuenta_propia` → confirmar `rango_ref` → Ejecutar. Con k-means, los valores 100, 500, 1500 y 4000 caen en `range1`, `range2`, `range3` y `range4` (pestaña Probar valores). Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché. Sin clave, «Comparar los 4 métodos» compara los otros tres y avisa que omitió el LLM.
+Acepta archivos separados por coma o por punto y coma. Para abrir los datos en Excel se incluyen `datos_prueba/ingreso_cuenta_propia.xlsx` y `ingreso_cuenta_propia_excel.csv` (punto y coma y coma decimal). Flujo: subir archivo → elegir `ingreso_cuenta_propia` → confirmar `rango_ref` → Ejecutar. Con k-means, los valores 100, 500, 1500 y 4000 caen en `range1`, `range2`, `range3` y `range4` (pestaña Probar valores). Cortes iguales, cuantiles y k-means funcionan sin clave; el LLM necesita `GEMINI_API_KEY` porque esos datos no están en la caché. Sin clave, «Comparar los 4 métodos» compara los otros tres y avisa que omitió el LLM.
 
 ### Prueba desde una copia limpia
 
@@ -75,13 +79,13 @@ venv\Scripts\activate
 pip install -r requirements.txt
 python src/experimento.py
 python src/figuras.py
-python src/repeticiones.py --sin-llm
+python src/repeticiones.py
 python src/intervalos.py
 python src/figuras_articulo.py
 streamlit run src/app.py
 ```
 
-La prueba se completa cuando `experimento.py` actualiza los CSV de `resultados/`, `figuras.py` genera las 37 imágenes en `figuras/` y la interfaz abre en http://localhost:8501. Los resultados deben coincidir con la sección Resultados; como referencia, el F1 macro de k-means para precio debe redondear a 0,742 y el accuracy del LLM en precio a 0,863.
+La prueba se completa cuando `experimento.py` actualiza los CSV de `resultados/`, `figuras.py` genera 37 imágenes en `figuras/` (39 con las dos de `figuras_articulo.py`) y la interfaz abre en http://localhost:8501. Los resultados deben coincidir con la sección Resultados; como referencia, el F1 macro de k-means para precio debe redondear a 0,742 y el accuracy del LLM en precio a 0,863. `repeticiones.py` toma las respuestas del LLM de `resultados/llm_respuestas.json`, así que no necesita API key; con `--sin-llm` omite el LLM y el resumen queda sin esa fila.
 
 ## Diseño experimental
 

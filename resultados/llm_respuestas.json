@@ -218,5 +218,387 @@
       "Superior al básico"
     ],
     "justificacion": "Los cortes combinan la estructura distributiva de la encuesta con referencias socioeconómicas oficiales de Ecuador: $115 marca el percentil 25 (ingresos de subsistencia cercanos a la línea de pobreza extrema); $260 corresponde a la mediana del cuentapropismo en el país; y $460 representa el Salario Básico Unificado (SBU) de 2024, el cual delimita al grupo de trabajadores independientes que logran equiparar o superar la remuneración legal mínima."
+  },
+  "edad_corrida1_7f88abd9796d": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "7f88abd9796d",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0273, \"16.0\": 0.0272, \"17.0\": 0.0259, \"18.0\": 0.0246, \"24.0\": 0.0222}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes",
+      "Adultos jóvenes",
+      "Adultos intermedios",
+      "Adultos maduros",
+      "Adultos mayores"
+    ],
+    "justificacion": "Se combinan los hitos del ciclo de vida demográfico y laboral con la distribución empírica de la muestra: 25 años separa la juventud de acuerdo con estándares internacionales (OIT/ONU) y coincide con el percentil 25; 40 y 55 años corresponden a la mediana y al percentil 75, segmentando la etapa productiva plena y de madurez; finalmente, 65 años define legalmente a los adultos mayores en el marco constitucional ecuatoriano."
+  },
+  "edad_corrida1_49c903ba86a5": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "49c903ba86a5",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.32, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"16.0\": 0.0274, \"15.0\": 0.0267, \"17.0\": 0.0259, \"18.0\": 0.0245, \"19.0\": 0.0225}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24 años)",
+      "Adultos jóvenes (25 a 39 años)",
+      "Adultos de mediana edad (40 a 54 años)",
+      "Adultos maduros (55 a 64 años)",
+      "Adultos mayores (65 años y más)"
+    ],
+    "justificacion": "La segmentación combina el ciclo vital social y laboral con la normativa oficial ecuatoriana. El primer tramo (15-24 años) cubre la etapa formativa y de inserción laboral inicial (alineado al percentil 25). Los grupos de 25-39 y 40-54 años representan la etapa de mayor actividad productiva y consolidación de hogares (marcando la mediana y el percentil 75). El grupo de 55-64 años refleja la etapa previa a la jubilación, mientras que el umbral de 65 años define formal y constitucionalmente a los 'Adultos Mayores' en el Ecuador para políticas públicas y beneficios sociales."
+  },
+  "edad_corrida1_fdd8eeaa2b64": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "fdd8eeaa2b64",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 98.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0273, \"16.0\": 0.027, \"17.0\": 0.0255, \"18.0\": 0.0245, \"25.0\": 0.0224}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes",
+      "Adultos jóvenes",
+      "Adultos medios",
+      "Adultos maduros",
+      "Adultos mayores"
+    ],
+    "justificacion": "Los cortes combinan los ciclos de vida sociodemográficos y los percentiles de la muestra (p25=25, p50≈40, p75=55). El umbral de 25 delimita la juventud según estándares internacionales de la ONU y transición al mercado laboral; 40 y 55 dividen la adultez laboral en etapas inicial, intermedia y prejubilar; y 65 años corresponde a la definición constitucional de adulto mayor en Ecuador."
+  },
+  "edad_corrida1_7d22157b3534": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "7d22157b3534",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0275, \"16.0\": 0.0268, \"17.0\": 0.0259, \"18.0\": 0.0249, \"24.0\": 0.0227}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24 años)",
+      "Adultos jóvenes (25 a 39 años)",
+      "Adultos (40 a 54 años)",
+      "Adultos maduros (55 a 64 años)",
+      "Adultos mayores (65 años o más)"
+    ],
+    "justificacion": "La segmentación combina el comportamiento empírico de la muestra con etapas sociodemográficas oficiales de Ecuador. Los cortes en 25, 40 y 55 años coinciden casi de forma exacta con los cuartiles poblacionales (p25=25, p50=39, p75=55), mientras que el corte en 65 años responde al marco constitucional ecuatoriano que define el inicio de la condición de adulto mayor (tercera edad)."
+  },
+  "edad_corrida1_72121bfd2b36": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "72121bfd2b36",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.31, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"16.0\": 0.0277, \"15.0\": 0.0275, \"17.0\": 0.0256, \"18.0\": 0.0241, \"24.0\": 0.0223}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      65.0,
+      75.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15 a 24 años)",
+      "Adultos jóvenes (25 a 39 años)",
+      "Adultos maduros (40 a 64 años)",
+      "Adultos mayores (65 a 74 años)",
+      "Adultos mayores avanzados (75 años o más)"
+    ],
+    "justificacion": "La segmentación combina etapas clave del ciclo de vida y criterios sociodemográficos oficiales de Ecuador con la distribución empírica de la muestra: 25 años corresponde a la definición internacional de juventud y al percentil 25; 40 años divide la etapa laboral/familiar temprana y coincide con la mediana muestral (39 años); 65 años es el umbral legal y constitucional de persona adulta mayor en Ecuador; y 75 años (próximo al percentil 95) distingue la vejez avanzada o de mayor dependencia."
+  },
+  "edad_corrida1_52ba7ddecf3a": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "52ba7ddecf3a",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 98.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0278, \"16.0\": 0.0269, \"17.0\": 0.026, \"18.0\": 0.0246, \"24.0\": 0.0225}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15-24)",
+      "Adultos jóvenes (25-39)",
+      "Adultos (40-54)",
+      "Adultos maduros (55-64)",
+      "Adultos mayores (65+)"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica (P25=25, P50≈40, P75=55) con los ciclos de vida y la normativa ecuatoriana: 15-24 años define la juventud según estándares de la OIT/INEC; 25-39 y 40-54 dividen la adultez en plena etapa productiva; 55-64 años refleja la madurez y transición al retiro; y 65 años o más delimita legalmente a las personas adultas mayores según la Constitución del Ecuador."
+  },
+  "edad_corrida1_19b425ed4052": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "19b425ed4052",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.3, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 54.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0279, \"16.0\": 0.0267, \"17.0\": 0.0259, \"18.0\": 0.0246, \"24.0\": 0.0222}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "15 a 24 años (Jóvenes)",
+      "25 a 39 años (Adultos jóvenes)",
+      "40 a 54 años (Adultos)",
+      "55 a 64 años (Adultos maduros)",
+      "65 años y más (Adultos mayores)"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica de la ENIGHUR (los percentiles 25, 50 y 75 se ubican en 25, 39 y 54 años) con el umbral normativo ecuatoriano de 65 años que define legalmente a los adultos mayores, facilitando una interpretación intuitiva por etapas del ciclo de vida laboral y familiar."
+  },
+  "edad_corrida1_519d798a8b4e": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "519d798a8b4e",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 99.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0272, \"16.0\": 0.0267, \"17.0\": 0.0259, \"18.0\": 0.025, \"24.0\": 0.0223}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15-24)",
+      "Adultos jóvenes (25-39)",
+      "Adultos de edad media (40-54)",
+      "Adultos maduros (55-64)",
+      "Adultos mayores (65+)"
+    ],
+    "justificacion": "La segmentación combina el ciclo de vida socioeconómico con los percentiles empíricos de la ENIGHUR (P25=25, P50≈40, P75=55). El umbral de 25 delimita el término de la juventud formativa/inserción laboral temprana según estándares internacionales, mientras que el de 65 años marca la definición legal de adultos mayores en el Ecuador (Constitución y régimen de jubilación)."
+  },
+  "edad_corrida1_ecbdecace3a2": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "ecbdecace3a2",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'edad' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Edad en años cumplidos de personas de 15 años o más, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 61558, \"minimo\": 15.0, \"maximo\": 98.0, \"media\": 41.33, \"percentiles\": {\"5\": 16.0, \"25\": 25.0, \"50\": 39.0, \"75\": 55.0, \"95\": 76.0}, \"valores_mas_frecuentes\": {\"15.0\": 0.0276, \"16.0\": 0.0265, \"17.0\": 0.0261, \"18.0\": 0.0247, \"25.0\": 0.0225}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      25.0,
+      40.0,
+      55.0,
+      65.0
+    ],
+    "etiquetas": [
+      "Jóvenes (15-24 años)",
+      "Adultos jóvenes (25-39 años)",
+      "Adultos (40-54 años)",
+      "Adultos maduros (55-64 años)",
+      "Adultos mayores (65 años y más)"
+    ],
+    "justificacion": "La división combina el ciclo de vida demográfico y socioeconómico de Ecuador con la distribución empírica de la muestra: 15-24 años abarca la juventud formativa y de inserción laboral (hasta el percentil 25); 25-39 años cubre la etapa reproductiva y consolidación laboral temprana (hasta la mediana); 40-54 años representa la madurez laboral (hasta el percentil 75); 55-64 años corresponde a la etapa previa a la jubilación; y 65 años o más responde a la definición legal constitucional de persona adulta mayor en Ecuador."
+  },
+  "ingreso_corrida1_13b0956f3527": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "13b0956f3527",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 6939.0, \"media\": 538.37, \"percentiles\": {\"5\": 109.91, \"25\": 289.58, \"50\": 453.63, \"75\": 643.5, \"95\": 1272.39}, \"valores_mas_frecuentes\": {\"400.0\": 0.0232, \"300.0\": 0.0216, \"200.0\": 0.0202, \"470.0\": 0.0134, \"250.0\": 0.0115}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso bajo",
+      "Ingreso medio-bajo",
+      "Ingreso medio-alto",
+      "Ingreso alto"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica con los principales referentes socioeconómicos del Ecuador: 300 USD se alinea con el percentil 25 delimitando ingresos precarios o de subempleo; 460 USD corresponde al Salario Básico Unificado (SBU) de 2024 y a la mediana observada (453.63 USD); y 800 USD refleja el costo promedio de la Canasta Familiar Básica oficial del INEC (próximo al percentil 80), separando a quienes perciben remuneraciones de nivel superior."
+  },
+  "ingreso_corrida1_a5005e4c467e": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "a5005e4c467e",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 7528.0, \"media\": 538.64, \"percentiles\": {\"5\": 107.25, \"25\": 289.58, \"50\": 453.63, \"75\": 640.79, \"95\": 1269.13}, \"valores_mas_frecuentes\": {\"400.0\": 0.0226, \"300.0\": 0.0207, \"200.0\": 0.0199, \"470.0\": 0.0136, \"250.0\": 0.0119}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      470.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Bajo (precario)",
+      "Medio-bajo (menor al básico)",
+      "Medio (un básico a canasta)",
+      "Alto (superior a la canasta)"
+    ],
+    "justificacion": "Los umbrales combinan la distribución empírica con hitos socioeconómicos oficiales de Ecuador: $300 delimita ingresos de subsistencia cercanos al percentil 25 ($289.58); $470 corresponde al Salario Básico Unificado (SBU) de 2025 (muy próximo a la mediana de $453.63); y $800 refleja el costo de la Canasta Familiar Básica oficial del INEC, marcando la capacidad de cobertura familiar con un solo ingreso asalariado."
+  },
+  "ingreso_corrida1_9179a0cad28b": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "9179a0cad28b",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 7528.0, \"media\": 537.73, \"percentiles\": {\"5\": 106.48, \"25\": 288.0, \"50\": 454.0, \"75\": 643.5, \"95\": 1274.07}, \"valores_mas_frecuentes\": {\"400.0\": 0.0237, \"300.0\": 0.02, \"200.0\": 0.0197, \"470.0\": 0.0134, \"250.0\": 0.0122}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Bajo",
+      "Medio bajo",
+      "Medio",
+      "Alto"
+    ],
+    "justificacion": "Se seleccionaron umbrales basados en la distribución empírica e hitos socioeconómicos de Ecuador: 300 USD se aproxima al percentil 25 (ingresos de subsistencia/subempleo); 460 USD representa el Salario Básico Unificado (muy cercano a la mediana de 454 USD) dividiendo a quienes no alcanzan el mínimo de ley; y 800 USD corresponde al costo referencial de la Canasta Familiar Básica (por encima del percentil 75), demarcando el estrato con mayor poder adquisitivo."
+  },
+  "ingreso_corrida1_a062368d400e": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "a062368d400e",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 539.23, \"percentiles\": {\"5\": 111.5, \"25\": 295.0, \"50\": 453.75, \"75\": 643.11, \"95\": 1270.84}, \"valores_mas_frecuentes\": {\"400.0\": 0.0235, \"300.0\": 0.0206, \"200.0\": 0.0195, \"470.0\": 0.0133, \"257.4\": 0.0113}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      920.0
+    ],
+    "etiquetas": [
+      "Muy bajo",
+      "Bajo",
+      "Medio",
+      "Alto"
+    ],
+    "justificacion": "Los cortes combinan la distribución empírica con referencias laborales de Ecuador: $300 delimita el 25% inferior en situación de alta precariedad laboral; $460 corresponde al Salario Básico Unificado (SBU 2024) y coincide con la mediana de los datos ($453.75), separando a quienes ganan menos del mínimo legal; y $920 (dos SBU) marca el acceso al estrato salarial superior (superando al 85% de los asalariados)."
+  },
+  "ingreso_corrida1_8dbc3cc413ce": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "8dbc3cc413ce",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 7528.0, \"media\": 538.47, \"percentiles\": {\"5\": 110.0, \"25\": 292.5, \"50\": 454.82, \"75\": 643.5, \"95\": 1272.15}, \"valores_mas_frecuentes\": {\"400.0\": 0.0228, \"300.0\": 0.0209, \"200.0\": 0.0191, \"470.0\": 0.0134, \"257.4\": 0.0111}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso muy bajo",
+      "Ingreso bajo",
+      "Ingreso medio",
+      "Ingreso alto"
+    ],
+    "justificacion": "Los cortes combinan la distribución estadística de la encuesta con referencias socioeconómicas clave de Ecuador: 300 USD delimita el cuartil inferior (p25 = 292.5) reflejando ingresos precarios o de tiempo parcial; 460 USD corresponde al Salario Básico Unificado (SBU) de 2024 y coincide cercanamente con la mediana (454.82 USD); y 800 USD se alinea con el costo promedio de la Canasta Familiar Básica del INEC (superando el p75 de 643.5 USD) para identificar a los perceptores con mayor capacidad adquisitiva."
+  },
+  "ingreso_corrida1_d38625033a39": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "d38625033a39",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 538.55, \"percentiles\": {\"5\": 110.0, \"25\": 290.0, \"50\": 453.63, \"75\": 643.5, \"95\": 1264.1}, \"valores_mas_frecuentes\": {\"400.0\": 0.024, \"300.0\": 0.02, \"200.0\": 0.0193, \"470.0\": 0.0127, \"250.0\": 0.0119}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Bajo (Menos de $300)",
+      "Medio-bajo ($300 a $459)",
+      "Medio-alto ($460 a $799)",
+      "Alto ($800 o más)"
+    ],
+    "justificacion": "Los cortes se basan en la realidad socioeconómica de Ecuador: $300 delimita el subempleo y bajos ingresos (percentil 25), $460 corresponde al Salario Básico Unificado formal de 2024 (cercano a la mediana de $454), y $800 representa el costo referencial de la Canasta Básica Familiar, superando el percentil 75 para marcar ingresos superiores."
+  },
+  "ingreso_corrida1_15555402292f": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "15555402292f",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 7528.0, \"media\": 538.62, \"percentiles\": {\"5\": 107.25, \"25\": 289.66, \"50\": 454.0, \"75\": 643.78, \"95\": 1267.98}, \"valores_mas_frecuentes\": {\"400.0\": 0.0225, \"300.0\": 0.0211, \"200.0\": 0.021, \"470.0\": 0.0134, \"250.0\": 0.0118}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso bajo",
+      "Medio bajo",
+      "Medio alto",
+      "Ingreso alto"
+    ],
+    "justificacion": "Los puntos de corte combinan la distribución empírica con hitos socioeconómicos oficiales de Ecuador: $300 delimita el empleo precario o a tiempo parcial (cercano al percentil 25); $460 corresponde al Salario Básico Unificado (SBU 2024, próximo a la mediana de $454); y $800 toma como referencia el costo de la Canasta Familiar Básica del INEC (superando el percentil 75) para distinguir a los ingresos con mayor poder adquisitivo."
+  },
+  "ingreso_corrida1_a08e7911c602": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "a08e7911c602",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 2.5, \"maximo\": 7528.0, \"media\": 539.32, \"percentiles\": {\"5\": 107.25, \"25\": 291.88, \"50\": 455.62, \"75\": 643.5, \"95\": 1264.93}, \"valores_mas_frecuentes\": {\"400.0\": 0.0231, \"300.0\": 0.0205, \"200.0\": 0.0197, \"470.0\": 0.0136, \"257.4\": 0.011}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      1000.0
+    ],
+    "etiquetas": [
+      "Ingreso muy bajo",
+      "Bajo (menor al salario básico)",
+      "Medio",
+      "Medio-alto y alto"
+    ],
+    "justificacion": "Los cortes combinan la estructura empírica de los datos con hitos socioeconómicos claros en Ecuador: 300 USD se alinea con el percentil 25 y refleja condiciones de subempleo o ingresos cercanos a la línea de pobreza; 460 USD representa el Salario Básico Unificado (SBU 2024) y coincide con la mediana (455.62 USD), dividiendo a quienes no alcanzan el mínimo de ley de quienes sí lo hacen; y 1000 USD (cercano al percentil 90) supera el costo de la canasta familiar básica ecuatoriana (~800 USD), delimitando el segmento asalariado de mayores ingresos."
+  },
+  "ingreso_corrida1_e5a0f81cab89": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "e5a0f81cab89",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'ingreso' en exactamente 4 grupos con significado para un usuario no técnico.\nDescripción de la columna: Ingreso laboral neto mensual de personas asalariadas en dólares (USD), Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 21812, \"minimo\": 0.83, \"maximo\": 7528.0, \"media\": 538.56, \"percentiles\": {\"5\": 111.5, \"25\": 290.0, \"50\": 454.23, \"75\": 643.5, \"95\": 1277.66}, \"valores_mas_frecuentes\": {\"400.0\": 0.0226, \"300.0\": 0.0205, \"200.0\": 0.0205, \"470.0\": 0.0135, \"250.0\": 0.0121}}\nDevuelve exactamente 3 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 4 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      300.0,
+      460.0,
+      800.0
+    ],
+    "etiquetas": [
+      "Ingreso muy bajo",
+      "Inferior al salario básico",
+      "Ingreso medio",
+      "Ingreso medio-alto y alto"
+    ],
+    "justificacion": "Se seleccionaron cortes alineados a la realidad socioeconómica ecuatoriana y la distribución: $300 delimita el primer cuartil y la alta precariedad laboral; $460 representa el Salario Básico Unificado (SBU 2024) y coincide con la mediana de los trabajadores; y $800 toma como referencia el costo de la Canasta Familiar Básica del INEC, superando el percentil 75 para marcar ingresos con mayor capacidad adquisitiva."
+  },
+  "horas_corrida1_8fc7b4262166": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "8fc7b4262166",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'horas' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Horas trabajadas habitualmente por semana en el trabajo principal, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 36866, \"minimo\": 1.0, \"maximo\": 112.0, \"media\": 38.62, \"percentiles\": {\"5\": 10.0, \"25\": 28.0, \"50\": 40.0, \"75\": 48.0, \"95\": 70.0}, \"valores_mas_frecuentes\": {\"40.0\": 0.2881, \"48.0\": 0.0709, \"30.0\": 0.0543, \"20.0\": 0.0467, \"50.0\": 0.0449}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      20.0,
+      40.0,
+      49.0,
+      60.0
+    ],
+    "etiquetas": [
+      "Parcial reducida",
+      "Tiempo parcial",
+      "Jornada completa",
+      "Jornada prolongada",
+      "Jornada excesiva"
+    ],
+    "justificacion": "Los cortes se basan en la normativa laboral ecuatoriana y estándares de la OIT: 20 horas delimita el trabajo de baja intensidad (menos de medio tiempo); 40 horas marca la jornada legal ordinaria máxima en Ecuador (Código del Trabajo); 49 horas separa el trabajo a tiempo completo del umbral de sobreempleo/jornada prolongada de la OIT (más de 48 horas habituales); y 60 horas identifica situaciones de sobrecarga laboral crítica o extrema."
+  },
+  "horas_corrida1_260ed152924f": {
+    "modelo": "gemini-3.8-flash",
+    "corrida": 1,
+    "huella": "260ed152924f",
+    "prompt": "Eres un analista de datos experto en estadísticas oficiales de Ecuador.\nDebes dividir la columna numérica 'horas' en exactamente 5 grupos con significado para un usuario no técnico.\nDescripción de la columna: Horas trabajadas habitualmente por semana en el trabajo principal, Ecuador, encuesta ENIGHUR 2024-2025.\nPerfil estadístico de los datos: {\"n\": 36866, \"minimo\": 1.0, \"maximo\": 112.0, \"media\": 38.59, \"percentiles\": {\"5\": 10.0, \"25\": 28.0, \"50\": 40.0, \"75\": 48.0, \"95\": 70.0}, \"valores_mas_frecuentes\": {\"40.0\": 0.2881, \"48.0\": 0.0698, \"30.0\": 0.0549, \"50.0\": 0.0459, \"20.0\": 0.0454}}\nDevuelve exactamente 4 puntos de corte en orden ascendente, una etiqueta corta en español para cada uno de los 5 grupos y una justificación breve. Un valor igual a un corte pertenece al grupo superior.\nResponde solo con JSON con esta forma: {\"cortes\": [números], \"etiquetas\": [textos], \"justificacion\": \"texto\"}",
+    "cortes": [
+      20.0,
+      40.0,
+      49.0,
+      60.0
+    ],
+    "etiquetas": [
+      "Jornada marginal (<20 h)",
+      "Tiempo parcial (20-39 h)",
+      "Jornada completa legal (40-48 h)",
+      "Jornada prolongada (49-59 h)",
+      "Jornada excesiva (60 h o más)"
+    ],
+    "justificacion": "Se alinean con el marco laboral ecuatoriano e internacional (OIT): 40 horas representa la jornada máxima legal ordinaria en Ecuador (donde se concentra la mediana y la moda), 20 horas delimita el empleo de muy baja intensidad o submínimo, 48 horas incluye la semana típica con horas extraordinarias habituales, y 60 horas o más clasifica la sobrecarga crítica de trabajo."
   }
 }
